@@ -26,6 +26,13 @@ This guide walks you through the steps to set up a template generated instance o
     ```
     rails _5.1.2_ new hyrax-demo -m https://raw.githubusercontent.com/samvera/hyrax/master/template.rb
     ```
+OR
+  1. Run `rails _5.1.2_ new hyrax-demo`
+  2. Add `gem 'hyrax', github: 'samvera/hyrax'` to your Gemfile
+  3. `bundle install`
+  4. `rails g hyrax:install -f`
+  5. `rails db:migrate`
+
 1. Change directory to the root of the newly generated application
     ```
     cd hyrax-demo
