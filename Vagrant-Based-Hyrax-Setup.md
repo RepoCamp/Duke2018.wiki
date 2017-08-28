@@ -66,8 +66,9 @@ OR
     rails s -b 0.0.0.0 &
     ```
     Leave this session running for the rest of the tutorial. Hold down Ctrl-C to stop the servers, 
-    and type `exit` when you’re done with the terminal window.
-1. You can now use your primary terminal window for the remaining exercises.
+    and type `exit` when you’re done with the terminal window. You can now use your primary terminal window for the remaining exercises.
+
+1. Open a browser window and go to `http://localhost:3000`. You should be able to create an account and log in. Once you have logged in, go to `http://localhost:3000/concern/etds/new`. You should be able to submit a new ETD object.
 
 
 ## Common Tasks
