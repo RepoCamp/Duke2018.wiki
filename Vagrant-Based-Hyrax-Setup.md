@@ -48,13 +48,6 @@ OR
      
         config.active_job.queue_adapter = :inline
     ```
-1. If you're using a VM supplied in a workshop, the Solr and Fedora installers are already downloaded.  You can link to them in your new application using the following commands:
-    ```
-    ln -s /var/tmp/solr-6.5.0.zip ./tmp/solr-6.5.0.zip
-    ln -s /var/tmp/solr-6.5.0.zip.md5 ./tmp/solr-6.5.0.zip.md5
-    ln -s /var/tmp/fcrepo-webapp-4.7.1-jetty-console.jar ./tmp/fcrepo-webapp-4.7.1-jetty-console.jar
-    ln -s /var/tmp/fcrepo-webapp-4.7.1-jetty-console.jar.md5 ./tmp/fcrepo-webapp-4.7.1-jetty-console.jar.md5
-    ```
 1. Start Solr, Fedora, and Web servers in a new terminal window.  You'll want to leave these running in a separate window while you use your first terminal session for command line exercises in the tutorials.
     ```
     # after you open a new terminal window
