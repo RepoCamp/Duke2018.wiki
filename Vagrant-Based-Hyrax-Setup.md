@@ -5,7 +5,7 @@ This guide walks you through the steps to set up a template generated instance o
 * Start a vagrant based virtual machine
 * Set up a Hyrax based rails application
 * Start Solr, Fedora, and Web servers
-* Be able to log into your local instance and submit a work
+* Be able to log into a local Hyrax instance and submit a work
 
 ### Prerequisites 
 
