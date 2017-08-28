@@ -38,6 +38,10 @@ OR
     ```
     cd hyrax-demo
     ```
+1. Generate the default admin set: 
+    ```
+    rails hyrax:default_admin_set:create
+    ```
 1. Create an ETD work type to be used in future tutorials
     ```
     rails generate hyrax:work ETD
