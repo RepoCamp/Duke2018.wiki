@@ -1,0 +1,95 @@
+This guide walks you through the steps to set up a template generated instance of Hyrax which can be used with the other tutorials in this WIKI. We have followed the main outline of the [instructions on the Hyrax github page](https://github.com/projecthydra-labs/hyrax#creating-a-hyrax-based-app), and we have added the steps to make using a Vagrant based virtual machine easier. 
+
+## Goals:
+
+* Start a vagrant based virtual machine
+* Set up a Hyrax based rails application
+* Start Solr, Fedora, and Web servers
+
+### Prerequisites 
+
+* Recent version of VirtualBox Installed
+* Recent version of Vagrant Installed
+* A Vagrantfile which loads a VM preloaded with the Hyrax perquisites  
+*NOTE from Mark 4/17* - You'll need to edit `tutorial/vagrant/Vagrantfile` and add this after line 45  
+    ```
+      config.vm.synced_folder "../home", "/home/vagrant/home"
+    ```
+
+## Steps
+1. Start your VM using `vagrant up` and connect with `vagrant ssh`.
+1. Navigate to your working directory - for example
+    ```
+    cd ~/home
+    ```
+1. Generate a Hyrax application using the basic application template  
+    ```
+    rails _5.1.2_ new hyrax-demo -m https://raw.githubusercontent.com/samvera/hyrax/master/template.rb
+    ```
+1. Change directory to the root of the newly generated application
+    ```
+    cd hyrax-demo
+    ```
+1. Create an ETD work type to be used in future tutorials
+    ```
+    rails generate hyrax:work ETD
+    ```
+1. For the tutorials, set background jobs to run inline by editing `config/application.rb` around line 11
+    ```rails
+    # after the line
+    #   class Application < Rails::Application
+     
+        config.active_job.queue_adapter = :inline
+    ```
+1. If you're using a VM supplied in a workshop, the Solr and Fedora installers are already downloaded.  You can link to them in your new application using the following commands:
+    ```
+    ln -s /var/tmp/solr-6.5.0.zip ./tmp/solr-6.5.0.zip
+    ln -s /var/tmp/solr-6.5.0.zip.md5 ./tmp/solr-6.5.0.zip.md5
+    ln -s /var/tmp/fcrepo-webapp-4.7.1-jetty-console.jar ./tmp/fcrepo-webapp-4.7.1-jetty-console.jar
+    ln -s /var/tmp/fcrepo-webapp-4.7.1-jetty-console.jar.md5 ./tmp/fcrepo-webapp-4.7.1-jetty-console.jar.md5
+    ```
+1. Start Solr, Fedora, and Web servers in a new terminal window.  You'll want to leave these running in a separate window while you use your first terminal session for command line exercises in the tutorials.
+    ```
+    # after you open a new terminal window
+    vagrant ssh
+    ```
+    then, in the new terminal session after you ssh
+    ```
+    cd home/hyrax-demo
+    rails hydra:server
+    ```
+    alternatively you can start services individually and send them to the background:
+    ```
+    cd home/hyrax-demo
+    solr_wrapper &
+    fcrepo_wrapper &
+    rails s -b 0.0.0.0 &
+    ```
+    Leave this session running for the rest of the tutorial. Hold down Ctrl-C to stop the servers, 
+    and type `exit` when you’re done with the terminal window.
+1. You can now use your primary terminal window for the remaining exercises.
+
+
+## Common Tasks
+* Start the VM if it's not running
+    1. Open a new terminal window
+    1. Change directory to the directory with your Vagrantfile in it
+    1. Type `vagrant up`
+
+* Connect to the VM
+    1. From the directory with your Vagrantfile in it, type 'vagrant ssh`
+
+* Start a rails console
+    1. Make sure you're connected to the VM
+    1. Change directory to the root of your rails application
+    1. Type `rails console` to enter the console (or `rails c` for shorthand)
+    1. Type `exit` when you're done to return to the command line
+
+* Start solr, fedora, and web servers
+    1. You'll generally want to open a separate terminal and connect to 
+       a new ssh session where you can leave the servers running
+    1. Change directory to the root of your rails application
+    1. Type `rails hydra:server` to start Solr, Fedora, and the Web server
+
+* Restart solr if you get an error like "ERROR: Core 'hydra-development' already exists!"
+    1. Enter `rails hydra:server` a second time and the error should clear itself.
