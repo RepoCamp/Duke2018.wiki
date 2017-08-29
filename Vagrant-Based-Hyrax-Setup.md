@@ -11,7 +11,7 @@ This guide walks you through the steps to set up a template generated instance o
 
 * Recent version of VirtualBox Installed
 * Recent version of Vagrant Installed
-* A Vagrantfile which loads a VM preloaded with the Hyrax perquisites  
+* A [Vagrantfile](http://camp.curationexperts.com/Vagrantfile) which loads a VM preloaded with the Hyrax perquisites  
 
 ## Steps
 1. Start your VM using `vagrant up` and connect with `vagrant ssh`.
