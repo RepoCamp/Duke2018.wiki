@@ -83,7 +83,7 @@ This guide walks you through the steps to set up a template generated instance o
     ```
     rails hyrax:default_admin_set:create
     ```
-1. Create an ETD work type to be used in future tutorials
+1. Create an ETD work type to be used in future tutorials. To generate a new work type, we follow [the instructions on the Hyrax github page](https://github.com/projecthydra-labs/hyrax#generate-a-work-type). In this case, our work type will be Etd (an acronym that stands for "Electronic Theses and Dissertations).
     ```
     rails generate hyrax:work ETD
     ```
