@@ -21,10 +21,10 @@ This guide walks you through the steps to set up a template generated instance o
     ```
 1. Generate a Hyrax application using the basic application template  
     ```
-    rails _5.1.2_ new hyrax-demo -m https://raw.githubusercontent.com/samvera/hyrax/master/template.rb
+    rails _5.1.3_ new hyrax-demo -m https://raw.githubusercontent.com/samvera/hyrax/master/template.rb
     ```
 OR
-    1. Run `rails _5.1.2_ new hyrax-demo`
+    1. Run `rails _5.1.3_ new hyrax-demo`
     2. Add `gem 'hyrax', github: 'samvera/hyrax'` to your Gemfile
     3. `bundle install`
     4. `rails g hyrax:install -f`
