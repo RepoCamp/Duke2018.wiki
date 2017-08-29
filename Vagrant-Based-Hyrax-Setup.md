@@ -23,12 +23,13 @@ This guide walks you through the steps to set up a template generated instance o
     ```
     rails _5.1.3_ new hyrax-demo -m https://raw.githubusercontent.com/RepoCamp/oxford2017/hyrax2_prerelease_template/template.rb
     ```
-OR
+    OR
     1. Run `rails _5.1.3_ new hyrax-demo`
-    2. Add `gem 'hyrax', github: 'samvera/hyrax'` to your Gemfile
-    3. `bundle install`
-    4. `rails g hyrax:install -f`
-    5. `rails db:migrate`
+    1. Add `gem 'hyrax', github: 'samvera/hyrax'` to your Gemfile
+    1. `bundle install`
+    1. `rails g hyrax:install -f`
+    1. `rails db:migrate`
+
 
 1. Change directory to the root of the newly generated application
     ```
@@ -43,21 +44,21 @@ OR
     ```
 1. Point your solr config at the local (already downloaded) solr instance in `/var/tmp` by editing `hyrax-demo/.solr_wrapper` to say:
     ```
-version: 6.6.0
-download_dir: /var/tmp
-instance_dir: tmp/solr-development
-collection:
-  persist: true
-  dir: solr/config/
-  name: hydra-development
+    version: 6.6.0
+    download_dir: /var/tmp
+    instance_dir: tmp/solr-development
+    collection:
+      persist: true
+      dir: solr/config/
+      name: hydra-development
     ```
 1. Point your fedora config at the local (already downloaded) fedora instance in `/var/tmp` by editing `hyrax-demo/.fcrepo_wrapper` to say:
     ```
-port: 8984
-enable_jms: false
-version: 4.7.4
-fcrepo_home_dir: tmp/fcrepo4-development-data
-download_dir: /var/tmp
+    port: 8984
+    enable_jms: false
+    version: 4.7.4
+    fcrepo_home_dir: tmp/fcrepo4-development-data
+    download_dir: /var/tmp
     ```
 1. Start Solr, Fedora, and Web servers in a new terminal window.  You'll want to leave these running in a separate window while you use your first terminal session for command line exercises in the tutorials.
     ```
@@ -86,8 +87,7 @@ download_dir: /var/tmp
     ```
     rails generate hyrax:work ETD
     ```
-Restart rails after generating a new work type, if rails was running already.
-
+    Restart rails after generating a new work type, if rails was running already.
 
 1. Open a browser window and go to `http://localhost:3000`. You should be able to create an account and log in. Once you have logged in, go to `http://localhost:3000/concern/etds/new`. You should be able to submit a new ETD object.
 
