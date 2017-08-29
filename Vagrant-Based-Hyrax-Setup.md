@@ -86,11 +86,13 @@ download_dir: /var/tmp
     ```
     rails generate hyrax:work ETD
     ```
+Restart rails after generating a new work type, if rails was running already.
+
 
 1. Open a browser window and go to `http://localhost:3000`. You should be able to create an account and log in. Once you have logged in, go to `http://localhost:3000/concern/etds/new`. You should be able to submit a new ETD object.
 
 ## Sample Code
-To see the sample application at this stage, go to [https://github.com/RepoCamp/oxford2017/tree/1_initial_app_setup](https://github.com/RepoCamp/oxford2017/tree/1_initial_app_setup)
+To see the sample application at this stage, go to <https://github.com/RepoCamp/oxford2017/tree/1_initial_app_setup>
 
 ## Common Tasks
 * Start the VM if it's not running
