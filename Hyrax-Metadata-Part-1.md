@@ -17,26 +17,28 @@ In this workshop, we're going to follow the practices recommended by [Test Drive
 Hydra software uses [rspec](http://rspec.info/) for testing. When we generated a new Hyrax work type, we also auto-generated some rspec tests for that new work type. However, we need to do some setup before those tests will run.
 
 1. Add rspec required gems to your Gemfile, in one of the `group :development, :test` blocks:
-```ruby
-  group :development, :test do
-    # Call 'byebug' anywhere in the code to stop execution and get a debugger console
-    gem 'byebug', platform: :mri
-    gem 'capybara'
-    gem 'database_cleaner'
-    gem 'rspec', "~> 3.5"
-    gem 'rspec-rails', "~> 3.5"
-    gem 'shoulda-matchers'
-  end
-```
+    ```ruby
+      group :development, :test do
+        # Call 'byebug' anywhere in the code to stop execution and get a debugger console
+        gem 'byebug', platform: :mri
+        gem 'capybara'
+        gem 'database_cleaner'
+        gem 'rspec', "~> 3.5"
+        gem 'rspec-rails', "~> 3.5"
+        gem 'shoulda-matchers'
+      end
+    ```
 1. Run `bundle install` to make sure those gems are installed
-1. Add [this `rails_helper.rb` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/spec/rails_helper.rb) to the `spec` folder
-1. Add [this `spec_helper.rb` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/spec/spec_helper.rb) to the `spec folder
+1. Add [this `rails_helper.rb` file](https://github.com/RepoCamp/oxford2017/blob/setup_test_suite/spec/rails_helper.rb) to the `spec` folder
+1. Add [this `spec_helper.rb` file](https://github.com/RepoCamp/oxford2017/blob/setup_test_suite/spec/spec_helper.rb) to the `spec` folder
 1. Edit `config/solr_wrapper_test.yml` and `config/fcrepo_wrapper_test.yml` to add this line (so they will use our already downloaded version of the software):
     ```
     download_dir: /var/tmp
     ```
+1. Add [this `ci.rake` file](https://github.com/RepoCamp/oxford2017/blob/setup_test_suite/lib/tasks/ci.rake) to `lib/tasks`
+1. Run `rake ci`. You should see a passing test suite.
 
-**Note:** You can see the outcome of these steps in [the test_suite_setup branch](https://github.com/curationexperts/emory-camp/commit/04eed5d47fcdc15797fed3d05a2c401ad77f77ae).
+**Note:** You can see everything we just changed, compared to our base application, [here](https://github.com/RepoCamp/oxford2017/compare/setup_test_suite). You can check out a version of our test application with a working test suite [here](https://github.com/RepoCamp/oxford2017/tree/setup_test_suite).
 
 **For discussion:**
 
