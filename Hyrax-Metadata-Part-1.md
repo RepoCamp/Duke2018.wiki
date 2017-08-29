@@ -2,7 +2,6 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
 
 ## Goals:
 
-  * [Generate a new work type](#generate-a-new-work-type)
   * [Run a local test suite](#run-a-local-test-suite)
     * [Write a feature spec for adding an ETD](#write-a-feature-spec-for-adding-an-etd)
   * [Add a metadata field](#add-a-metadata-field)
@@ -10,18 +9,6 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
     * [Add a new metadata field to our model](#add-a-new-metadata-field-to-our-model)
     * [Add a new metadata field to our form](#add-a-new-metadata-field-to-our-form)
   * [Pair exercise](#pair-exercise)
-
-
-### Generate a new work type
-
-To generate a new work type, we follow [the instructions on the Hyrax github page](https://github.com/projecthydra-labs/hyrax#generate-a-work-type). In this case, our work type will be Etd (an acronym that stands for "Electronic Theses and Dissertations).
-
-```bash
-rails generate hyrax:work Etd
-```
-
-You can see the results in [the generate_etd_work branch on github](https://github.com/curationexperts/emory-camp/compare/generate_etd_work).
-
 
 ### Run a local test suite
 
