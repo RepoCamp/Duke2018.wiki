@@ -38,6 +38,21 @@ OR
     ```
     cd hyrax-demo
     ```
+1. Generate the default admin set: 
+    ```
+    rails hyrax:default_admin_set:create
+    ```
+1. Create an ETD work type to be used in future tutorials
+    ```
+    rails generate hyrax:work ETD
+    ```
+1. For the tutorials, set background jobs to run inline by editing `config/application.rb` around line 11
+    ```rails
+    # after the line
+    #   class Application < Rails::Application
+     
+        config.active_job.queue_adapter = :inline
+    ```
 1. Point your solr config at the local (already downloaded) solr instance in `/var/tmp` by editing `hyrax-demo/.solr_wrapper` to say:
     ```
 version: 6.6.0
@@ -55,21 +70,6 @@ enable_jms: false
 version: 4.7.4
 fcrepo_home_dir: tmp/fcrepo4-development-data
 download_dir: /var/tmp
-    ```
-1. Generate the default admin set: 
-    ```
-    rails hyrax:default_admin_set:create
-    ```
-1. Create an ETD work type to be used in future tutorials
-    ```
-    rails generate hyrax:work ETD
-    ```
-1. For the tutorials, set background jobs to run inline by editing `config/application.rb` around line 11
-    ```rails
-    # after the line
-    #   class Application < Rails::Application
-     
-        config.active_job.queue_adapter = :inline
     ```
 1. Start Solr, Fedora, and Web servers in a new terminal window.  You'll want to leave these running in a separate window while you use your first terminal session for command line exercises in the tutorials.
     ```
