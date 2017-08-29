@@ -38,6 +38,24 @@ OR
     ```
     cd hyrax-demo
     ```
+1. Point your solr config at the local (already downloaded) solr instance in `/var/tmp` by editing `hyrax-demo/.solr_wrapper` to say:
+    ```
+version: 6.6.0
+download_dir: /var/tmp
+instance_dir: tmp/solr-development
+collection:
+  persist: true
+  dir: solr/config/
+  name: hydra-development
+    ```
+1. Point your fedora config at the local (already downloaded) fedora instance in `/var/tmp` by editing `hyrax-demo/.fcrepo_wrapper` to say:
+    ```
+port: 8984
+enable_jms: false
+version: 4.7.4
+fcrepo_home_dir: tmp/fcrepo4-development-data
+download_dir: /var/tmp
+    ```
 1. Generate the default admin set: 
     ```
     rails hyrax:default_admin_set:create
