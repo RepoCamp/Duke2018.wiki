@@ -49,12 +49,10 @@ Hydra software uses [rspec](http://rspec.info/) for testing. When we generated a
 * What does "pending" mean in the context of our test suite?
 * What does that `Randomized with seed` line mean? What are we randomizing and why?
 
-#### Write a feature spec for adding an ETD
+### Write a feature spec for adding an ETD
 
-Let's fix our failing test. Right now it is trying, and failing, to submit a new ETD.
-
-1. Replace the file at `spec/features/create_etd_spec.rb` with [the create_etd.rb file on github](https://github.com/curationexperts/emory-camp/blob/add_metadata_1/spec/features/create_etd_spec.rb).
-2. Make a directory called `spec/fixtures` and add [this sample thesis file on github](https://github.com/curationexperts/emory-camp/blob/add_metadata_1/spec/fixtures/emory_7tjfb-FILE) to it.
+1. Add this file to `spec/features/create_etd_spec.rb`.
+2. Make a directory called `spec/fixtures` and add any PDF file to it.
 3. Run your test suite again, and it should pass this time:
 ```bash
 bundle exec rake ci
