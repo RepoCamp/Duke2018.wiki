@@ -38,14 +38,6 @@ OR
     ```
     cd hyrax-demo
     ```
-1. Generate the default admin set: 
-    ```
-    rails hyrax:default_admin_set:create
-    ```
-1. Create an ETD work type to be used in future tutorials
-    ```
-    rails generate hyrax:work ETD
-    ```
 1. For the tutorials, set background jobs to run inline by editing `config/application.rb` around line 11
     ```rails
     # after the line
@@ -90,6 +82,14 @@ download_dir: /var/tmp
     ```
     Leave this session running for the rest of the tutorial. Hold down Ctrl-C to stop the servers, 
     and type `exit` when you’re done with the terminal window. You can now use your primary terminal window for the remaining exercises.
+1. Generate the default admin set: 
+    ```
+    rails hyrax:default_admin_set:create
+    ```
+1. Create an ETD work type to be used in future tutorials
+    ```
+    rails generate hyrax:work ETD
+    ```
 
 1. Open a browser window and go to `http://localhost:3000`. You should be able to create an account and log in. Once you have logged in, go to `http://localhost:3000/concern/etds/new`. You should be able to submit a new ETD object.
 
