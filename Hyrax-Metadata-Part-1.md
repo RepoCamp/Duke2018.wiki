@@ -28,11 +28,13 @@ Hydra software uses [rspec](http://rspec.info/) for testing. When we generated a
     gem 'shoulda-matchers'
   end
 ```
-2. Run `bundle install` to make sure those gems are installed
-3. Add [this `rails_helper.rb` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/spec/rails_helper.rb) to the `spec` folder
-4. Add [this `spec_helper.rb` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/spec/spec_helper.rb) to the `spec folder
-5. Add [this `ci.rake` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/lib/tasks/ci.rake) to `lib/tasks`
-6. Run `bundle exec rake ci`. You should see your test suite run. It will have one failing test.
+1. Run `bundle install` to make sure those gems are installed
+1. Add [this `rails_helper.rb` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/spec/rails_helper.rb) to the `spec` folder
+1. Add [this `spec_helper.rb` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/spec/spec_helper.rb) to the `spec folder
+1. Edit `config/solr_wrapper_test.yml` and `config/fcrepo_wrapper_test.yml` to add this line (so they will use our already downloaded version of the software):
+    ```
+    download_dir: /var/tmp
+    ```
 
 **Note:** You can see the outcome of these steps in [the test_suite_setup branch](https://github.com/curationexperts/emory-camp/commit/04eed5d47fcdc15797fed3d05a2c401ad77f77ae).
 
