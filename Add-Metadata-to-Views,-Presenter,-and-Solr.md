@@ -33,11 +33,24 @@ In part one of this tutorial, we started by writing a feature spec for making a 
 This tells us that our test setup ran successfully (an ETD was created with a degree
 field) but the show page doesn't display that field yet.
 
-### Make a custom presenter for our ETD class
+### Modify the presenter for our ETD class
 
-A common pattern in Hydra and Blacklight is that the application will inherit some
-default behavior and we have to override it in order to make local changes. In
-this case, the show behavior we want to override is coming from [the default work_show_presenter in Hyrax](https://github.com/projecthydra-labs/hyrax/blob/master/app/presenters/hyrax/work_show_presenter.rb). In order to customize our show view, we have to copy that file to our local application and make the changes there.
+Recall that Rails uses an "MVC" or "model-view-controller" pattern. In addition to models, views, and controllers, we also have **presenters**, sometimes also referred to as a "Decorator" or "View-Model." The presenter is responsible for translating values from the model to a presentable form.
+
+Example:
+```
+class BookPresenter
+  def initialize(book)
+    @book = book
+  end
+
+  delegate :title, :creator, to: :@book
+
+  def glitter_title
+    '★' + @book.title + '☆'
+  end
+end
+```
 
 #### Write a custom presenter
 
