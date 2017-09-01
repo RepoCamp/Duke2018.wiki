@@ -73,7 +73,7 @@ This time, we're not just going to look for whether our `degree` field shows up 
   ```
   3. Run your test suite again and it should pass.
 
-**Note:** You can see [the changes we made in this section on github](https://github.com/curationexperts/emory-camp/commit/df234c3e8527eb73e7aa4bfc4073d0c242e5ca74).
+**Note:** You can see [the changes we made in this section on github](https://github.com/RepoCamp/oxford2017/commit/c3559d2420d0653d721e39f5e832eac340558363).
 
 ### Pair exercise
 
