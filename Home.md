@@ -9,8 +9,10 @@ Welcome to the 2017 Oxford wiki!
   * [Hyrax Stack Walkthrough](2.-Hyrax-Stack-Walkthrough)
   * [Run Test Suite](3.-Run-Test-Suite)
 
-### 
-  * [Hyrax Metadata Part 1](Hyrax-Metadata-Part-1)
-
+### Metadata Customization
+  * [Add a metadata field](4.-Add-a-metadata-field,-with-feature-and-unit-tests)
+    * Write feature and unit tests
+    * Add metadata field to model
+    * Add metadata field to submission form
   * [Hyrax Metadata Part 2](Hyrax-Metadata-Part-2)
   * [Hyrax Metadata Part 3](Hyrax-Metadata-Part-3)
