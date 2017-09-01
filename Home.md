@@ -14,7 +14,7 @@ Welcome to the 2017 Oxford wiki!
     * Write feature and unit tests
     * Add metadata field to model
     * Add metadata field to submission form
-  * [Add metadata field part 2]
+  * [Add metadata field part 2](Add-Metadata-to-Views,-Presenter,-and-Solr)
     * Add metadata to view
     * Add metadata to presenter
     * Add metadata to solr
