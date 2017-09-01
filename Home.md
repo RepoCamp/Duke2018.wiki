@@ -20,3 +20,4 @@ Welcome to the 2017 Oxford wiki!
     * Add metadata to solr
   * [Add metadata field part 3](Hyrax-Metadata-Part-3)
     * Add metadata to search results
+    * Add a facet field
