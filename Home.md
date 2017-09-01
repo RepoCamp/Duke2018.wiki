@@ -10,7 +10,7 @@ Welcome to the 2017 Oxford wiki!
   * [Run Test Suite](3.-Run-Test-Suite)
 
 ### Metadata Customization
-  * [Add a metadata field](4.-Add-a-metadata-field,-with-feature-and-unit-tests)
+  * [Add a metadata field part 1](4.-Add-a-metadata-field,-with-feature-and-unit-tests)
     * Write feature and unit tests
     * Add metadata field to model
     * Add metadata field to submission form
