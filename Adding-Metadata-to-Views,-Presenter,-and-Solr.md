@@ -1,5 +1,3 @@
-This guide assumes you are staring with a template generated instance of Hyrax. To create one, follow the [instructions on the Hyrax github page](https://github.com/projecthydra-labs/hyrax). Or, you can look at [one we created specifically for this guide](https://github.com/curationexperts/emory-camp/commit/0722dbd4fff2c8a0848aaa8d9cf57bb82fc5a740). This is the second part of the tutorial, and it assumes you've already added metadata fields to your model and form in part 1.
-
 ## Goals:
 
   * [Add the field to the show view](#add-the-field-to-the-show-view)
