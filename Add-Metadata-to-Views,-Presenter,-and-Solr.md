@@ -15,7 +15,7 @@
 
 In part one of this tutorial, we started by writing a feature spec for making a new ETD. For part two, we're going to start by writing a feature spec for displaying an ETD.
 
-  1. Copy [this `show_etd_spec.rb` file](https://github.com/curationexperts/emory-camp/blob/a75fb0f99eb2cd65f677c5b3cbd8854c0214d80f/spec/features/show_etd_spec.rb) to `spec/features`
+  1. Copy [this `show_etd_spec.rb` file](https://github.com/RepoCamp/oxford2017/blob/e312befdc4d532f3e9cc152eef325801b63114b7/spec/features/show_etd_spec.rb) to `spec/features`
   2. Run your test suite (`bundle exec rake ci`). Everything should pass.
 
 ### Add the new metadata field to your show feature
