@@ -1,11 +1,11 @@
 Welcome to the 2017 Oxford wiki!
 
-
+### Preparation
   * [Rails for Zombies](http://railsforzombies.org)
   * [Virtual Machine Setup](Initial-Vagrant-Setup)
 
-
-  * [Set up a Hyrax based application](Vagrant-Based-Hyrax-Setup)
+### Setup
+  * [1.-Vagrant-Based-Hyrax-Setup](1.-Vagrant-Based-Hyrax-Setup)
   * [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
 
 
