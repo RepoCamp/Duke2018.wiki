@@ -18,4 +18,5 @@ Welcome to the 2017 Oxford wiki!
     * Add metadata to view
     * Add metadata to presenter
     * Add metadata to solr
-  * [Hyrax Metadata Part 3](Hyrax-Metadata-Part-3)
+  * [Add metadata field part 3](Hyrax-Metadata-Part-3)
+    * Add metadata to search results
