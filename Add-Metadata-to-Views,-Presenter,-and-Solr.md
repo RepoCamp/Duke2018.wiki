@@ -70,11 +70,9 @@ As always, we want to write our test first.
 
 #### Use our custom presenter
 
-Now that we have a custom presenter we have to tell our ETD class to use it.
-
-  1. Edit `app/controllers/hyrax/etds_controller.rb` and add the following line under the curation_concern_type assignment:
+In order to use our custom presenter, our ETD class has to know about it. Normally, you would have to manually add the custom presenter to the relevant controller, in this case `app/controllers/hyrax/etds_controller.rb`. However, Hyrax did this for you when you ran the work type generator. Open the `app/controllers/hyrax/etds_controller.rb` file and note that it is configured to use Hyrax::EtdPresenter.
   ```ruby
-  self.show_presenter = EtdPresenter
+    self.show_presenter = Hyrax::EtdPresenter
   ```
 
 ### Add a field to view partial and solr
