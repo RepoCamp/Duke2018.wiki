@@ -106,7 +106,7 @@ In order to use our custom presenter, our ETD class has to know about it. Normal
 
 
 **Note:**
-You can see [all the changes made during this exercise on the github repo](https://github.com/curationexperts/emory-camp/commit/e58425f5aea3eacc6ca0acd2e31476b81e4212a5).
+You can see [all the changes made during this exercise on the github repo](https://github.com/RepoCamp/oxford2017/commit/0e2b564e904f789a8dfd95b1de7d22a32a9468e1).
 
 ### Pair exercise
 
