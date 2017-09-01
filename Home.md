@@ -5,7 +5,7 @@ Welcome to the 2017 Oxford wiki!
   * [Virtual Machine Setup](Initial-Vagrant-Setup)
 
 ### Setup
-  * [1.-Vagrant-Based-Hyrax-Setup](1.-Vagrant-Based-Hyrax-Setup)
+  * [Generate a Hyrax 2.x application](1.-Vagrant-Based-Hyrax-Setup)
   * [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
 
 
