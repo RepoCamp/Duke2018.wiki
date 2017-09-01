@@ -17,7 +17,7 @@ One of the requirements of [our ticket](https://waffle.io/curationexperts/laevig
 
 You might be able to guess by now, the first thing we'll do is write a feature spec.
 
-  1. Copy [this `search_etd_spec.rb` file from github](https://github.com/curationexperts/emory-camp/blob/b7cc63d95daf866b898d84b0190f49c71d3853c1/spec/features/search_etd_spec.rb) to `spec/features`
+  1. Copy [this `search_etd_spec.rb` file from github](https://github.com/RepoCamp/oxford2017/blob/master/spec/features/search_etd_spec.rb) to `spec/features`
   2. Run your test suite. Everything should pass. This feature spec describes the
   search functionality as it currently exists.
   3. Edit `search_etd_spec.rb` and add a line to check for your new metadata field,
@@ -37,8 +37,6 @@ fields are being displayed in the search results, we have to update the applicat
     config.add_index_field solr_name("degree", :stored_searchable), label: "Degree"
   ```
   2. Run your test suite again, and your search feature should now pass.
-
-**Note:** You can see [the changes make in this section on github](https://github.com/curationexperts/emory-camp/commit/4482da18078b525e9e7cd298490bd408c5f002ce)
 
 ## Make a field facetable
 ### Edit the search feature spec
