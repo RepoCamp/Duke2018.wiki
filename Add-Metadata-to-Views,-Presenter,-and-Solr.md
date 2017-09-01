@@ -52,16 +52,12 @@ class BookPresenter
 end
 ```
 
-#### Write a custom presenter
+#### Customize our work-specific presenter
 
-Again, we want to write our test first.
+As always, we want to write our test first.
 
-  1. Copy the [sample etd_presenter_spec.rb](https://github.com/curationexperts/emory-camp/blob/master/spec/presenters/etd_presenter_spec.rb) to `spec/presenters/etd_presenter_spec.rb`. Note, our `degree` field has already been added to this file.
-  2. Create the following in `app/presenters/etd_presenter.rb` as a starting point for our custom presenter class:
-  ```ruby
-    class EtdPresenter < Hyrax::WorkShowPresenter
-    end
-  ```
+  1. Hyrax generated `app/presenters/hyrax/etd_presenter.rb` and `spec/presenters/hyrax/etd_presenter_spec.rb` for you when you created your ETD work type. Open these files and take a look.
+  2. Edit `spec/presenters/hyrax/etd_presenter_spec.rb`. It is only a stubbed spec right now. Replace it with [the `etd_presenter_spec.rb` file on github](https://github.com/RepoCamp/oxford2017/blob/181b6fbac25c76259de45316e8694df38402808d/spec/presenters/hyrax/etd_presenter_spec.rb). Note, our `degree` field has already been added to this file.
   3. Run your test suite (`bundle exec rake ci`). It will fail with the message
   `Failure/Error: it { is_expected.to delegate_method(:degree).to(:solr_document) }`
   4. Add this line to your etd_presenter.rb file:
