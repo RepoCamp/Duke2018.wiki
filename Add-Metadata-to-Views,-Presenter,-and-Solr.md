@@ -64,7 +64,7 @@ As always, we want to write our test first.
   ```ruby
     delegate :degree, to: :solr_document
   ```
-  5. Run your test suite again, and notice that our etd_presenter_spec now passes.
+  5. Run your test suite again, and notice that our etd_presenter_spec now passes. (Your show feature spec will still fail, because `degree` is not yet appearing on our show view.)
 
 **For discussion:** What does it mean to say that the method has been delegated to solr_document?
 
