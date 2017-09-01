@@ -97,7 +97,7 @@ In order to use our custom presenter, our ETD class has to know about it. Normal
 
 #### Add the field to the view partial
 
-  1. Copy [Hyrax's `app/views/hyrax/base/_attribute_rows.html.erb`](https://github.com/projecthydra-labs/hyrax/blob/master/app/views/hyrax/base/_attribute_rows.html.erb) to the same directory structure in your app
+  1. Copy [Hyrax's `app/views/hyrax/base/_attribute_rows.html.erb`](https://github.com/samvera/hyrax/blob/master/app/views/hyrax/base/_attribute_rows.html.erb) to the same directory structure in your app
   2. Edit your newly created local copy of `_attribute_rows.html.erb` to include your metadata field:
   ```
     <%= presenter.attribute_to_html(:degree) %>
