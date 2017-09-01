@@ -111,5 +111,3 @@ You can see [all the changes made during this exercise on the github repo](https
 ### Pair exercise
 
 We added one metadata field here: degree. Choose either department or school and add a second metadata field. Or, define your own metadata field, as long as you pick something that can be a simple string.
-
-**Bonus:** Write and use a custom presenter method that replaces specific words in your work titles with emoji. Start [here](https://github.com/RepoCamp/oxford2017/commit/fd413b1637d116fff896321e5117a2ffe9dc705d) for an example.
