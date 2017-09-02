@@ -42,22 +42,12 @@ This guide walks you through the steps to set up a template generated instance o
      
         config.active_job.queue_adapter = :inline
     ```
-1. Point your solr config at the local (already downloaded) solr instance in `/var/tmp` by editing `hyrax-demo/.solr_wrapper` to say:
+1. Point your solr config at the local (already downloaded) solr instance in `/var/tmp` by adding this line to `hyrax-demo/.solr_wrapper`:
     ```
-    version: 6.6.0
     download_dir: /var/tmp
-    instance_dir: tmp/solr-development
-    collection:
-      persist: true
-      dir: solr/config/
-      name: hydra-development
     ```
-1. Point your fedora config at the local (already downloaded) fedora instance in `/var/tmp` by editing `hyrax-demo/.fcrepo_wrapper` to say:
+1. Point your fedora config at the local (already downloaded) fedora instance in `/var/tmp` by adding the same line to `hyrax-demo/.fcrepo_wrapper`:
     ```
-    port: 8984
-    enable_jms: false
-    version: 4.7.4
-    fcrepo_home_dir: tmp/fcrepo4-development-data
     download_dir: /var/tmp
     ```
 1. Start Solr, Fedora, and Web servers in a new terminal window.  You'll want to leave these running in a separate window while you use your first terminal session for command line exercises in the tutorials.
