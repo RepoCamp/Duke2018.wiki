@@ -46,8 +46,9 @@ This guide walks you through the steps to set up a template generated instance o
     ```
     download_dir: /var/tmp
     ```
-1. Point your fedora config at the local (already downloaded) fedora instance in `/var/tmp` by adding the same line to `hyrax-demo/.fcrepo_wrapper`:
+1. Point your fedora config at the local (already downloaded) fedora instance in `/var/tmp` by adding these lines to the end of `hyrax-demo/.fcrepo_wrapper`:
     ```
+    version: 4.7.4
     download_dir: /var/tmp
     ```
 1. Start Solr, Fedora, and Web servers in a new terminal window.  You'll want to leave these running in a separate window while you use your first terminal session for command line exercises in the tutorials.
