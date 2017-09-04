@@ -59,12 +59,12 @@ This guide walks you through the steps to set up a template generated instance o
     ```
     then, in the new terminal session after you ssh
     ```
-    cd home/hyrax-demo
+    cd /vagrant/hyrax-demo
     rails hydra:server
     ```
     alternatively you can start services individually and send them to the background:
     ```
-    cd home/hyrax-demo
+    cd /vagrant/hyrax-demo
     solr_wrapper &
     fcrepo_wrapper &
     rails s -b 0.0.0.0 &
