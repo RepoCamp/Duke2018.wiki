@@ -23,13 +23,13 @@ This guide walks you through the steps to set up a template generated instance o
     ```
     rails _5.1.3_ new hyrax-demo -m https://raw.githubusercontent.com/samvera/hyrax/v2.0.0.beta1/template.rb
     ```
-    OR
-    1. Run `rails _5.1.3_ new hyrax-demo`
-    1. cd `hyrax-demo`
-    1. Add `gem 'hyrax', '2.0.0.beta1'` to your Gemfile
-    1. `bundle install`
-    1. `rails g hyrax:install -f`
-    1. `rails db:migrate`
+    >NOTE: using the template file above to set up your application is equivalent to running the following individual commands
+    >1. Run `rails _5.1.3_ new hyrax-demo`
+    >1. `cd hyrax-demo`
+    >1. Add `gem 'hyrax', '2.0.0.beta1'` to your Gemfile
+    >1. `bundle install`
+    >1. `rails g hyrax:install -f`
+    >1. `rails db:migrate`
 
 
 1. Change directory to the root of the newly generated application
