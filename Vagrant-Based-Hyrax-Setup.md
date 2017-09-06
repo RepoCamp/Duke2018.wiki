@@ -43,7 +43,7 @@ This guide walks you through the steps to set up a template generated instance o
      
         config.active_job.queue_adapter = :inline
     ```
-1. Point your solr config at the local (already downloaded) solr instance in `/var/tmp` by adding this line to `hyrax-demo/.solr_wrapper`:
+1. Point your solr config at the local (already downloaded) solr instance in `/var/tmp` by adding these lines to the top of  `hyrax-demo/.solr_wrapper`:
     ```
     version: 6.6.0
     download_dir: /var/tmp
@@ -63,13 +63,13 @@ This guide walks you through the steps to set up a template generated instance o
     cd /vagrant/hyrax-demo
     rails hydra:server
     ```
-    alternatively you can start services individually and send them to the background:
-    ```
-    cd /vagrant/hyrax-demo
-    solr_wrapper &
-    fcrepo_wrapper &
-    rails s -b 0.0.0.0 &
-    ```
+    >NOTE: alternatively you can start services individually and send them to the background:
+    >```
+    >cd /vagrant/hyrax-demo
+    >solr_wrapper &
+    >fcrepo_wrapper &
+    >rails s -b 0.0.0.0 &
+    >```
     Leave this session running for the rest of the tutorial. Hold down Ctrl-C to stop the servers, 
     and type `exit` when you’re done with the terminal window. You can now use your primary terminal window for the remaining exercises.
 1. Generate the default admin set: 
@@ -82,7 +82,7 @@ This guide walks you through the steps to set up a template generated instance o
     ```
     Restart rails after generating a new work type, if rails was running already.
 
-1. Open a browser window and go to `http://localhost:3000`. You should be able to create an account and log in. Once you have logged in, go to `http://localhost:3000/concern/etds/new`. You should be able to submit a new ETD object.
+1. Open a browser window and go to [`http://localhost:3000`](http://localhost:3000). You should be able to create an account and log in. Once you have logged in, go to [`http://localhost:3000/concern/etds/new`](http://localhost:3000/concern/etds/new). You should be able to submit a new ETD object.
 
 ## Sample Code
 To see the sample application at this stage, go to <https://github.com/RepoCamp/oxford2017/tree/1_initial_app_setup>
