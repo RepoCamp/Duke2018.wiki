@@ -8,7 +8,7 @@ In this workshop, we're going to follow the practices recommended by [Test Drive
 
 Hydra software uses [rspec](http://rspec.info/) for testing. When we generated a new Hyrax work type, we also auto-generated some rspec tests for that new work type. However, we need to do some setup before those tests will run.
 
-1. Add rspec required gems to your Gemfile, in one of the `group :development, :test` blocks:
+1. Add rspec required gems to your `Gemfile` found in the root of your application, in one of the `group :development, :test` blocks:
     ```ruby
       group :development, :test do
         # Call 'byebug' anywhere in the code to stop execution and get a debugger console
