@@ -79,7 +79,7 @@ In order to use our custom presenter, our ETD class has to know about it. Normal
 
 #### Add your field to the solr index
 
-  1. Edit `app/model/etd.rb` and add instructions for how the `degree` field should be indexed:
+  1. Edit `app/models/etd.rb` and add instructions for how the `degree` field should be indexed:
   ```ruby
     property :degree, predicate: "http://vivoweb.org/ontology/core#AcademicDegree" do |index|
       index.as :stored_searchable
