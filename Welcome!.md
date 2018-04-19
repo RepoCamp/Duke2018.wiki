@@ -1,0 +1,38 @@
+The goal of Hydra Camp is to introduce new developers to the skills and tools they will need to successfully build Hydra based digital repository solutions.  There’s a lot of ground to cover and you won’t walk away at the end of the week a complete expert, but we hope we’ll have provided you enough of a scaffolding to jump-start your own work and keep learning like the rest of us.  We hope that the topics covered at Hydra Camp provide enough breadcrumbs that you’ll have a good idea where to start looking once you get home and start digging into problems on your own!
+
+## ADMINISTRIVIA
+  * [Preparation & Logistics](Preparation-and-Logistics)
+  * Class will take place in the [OHSU Biomedical Information Communication Center (BICC) Library](https://goo.gl/maps/YqqfY64kFjS2) in room 429 (4th floor).
+  * Camp will be held 9:00am - 4:30pm Monday through Thursday
+  * Camp facilitators will hold office hours from 8:00am-9:00am each day before class
+
+## Day One Morning - *MONDAY*
+  * [Rails for Zombies](http://railsforzombies.org)
+  * [Virtual Machine Setup](Initial-Vagrant-Setup)
+
+## Day One Afternoon
+  * [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
+  * [Generate a Hyrax 2.x application](Vagrant-Based-Hyrax-Setup)
+
+## Day Two Morning - *TUESDAY*
+  * [Add a metadata field part 1](Add-a-metadata-field,-with-feature-and-unit-tests)
+
+## Day Two Afternoon
+  * [Add metadata field part 2](Add-Metadata-to-Views,-Presenter,-and-Solr)
+  * [Add metadata field part 3](Add-Metadata-to-search-results-and-facets)
+
+## Day Three Morning - *WEDNESDAY*
+  * Collaborative development using Github
+  * Development in Teams
+
+## Day Three Afternoon
+  * Development in Teams
+  * Team Demos
+
+## Day Four Morning - *THURSDAY*
+  * Samvera in Production
+  * Development in Teams
+
+## Day Four Afternoon
+  * Team Demos
+  * Questions & Answers
