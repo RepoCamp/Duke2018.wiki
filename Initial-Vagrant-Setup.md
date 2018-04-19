@@ -1,10 +1,10 @@
 ## From a Thumbdrive
-* Install Vagrant & VirtualBox if you haven’t 
-  (use the copies on the thumbdrive to save WIFI bandwidth)
+* Install Vagrant & VirtualBox if you haven’t   
+  *(use the installers on the thumbdrive to save WIFI bandwidth)*
 * Copy the `tutorial` folder from the thumbdrive to your laptop
 * Open a terminal window and change to the `tutorial/vagrant` directory
 * Start the VM by typing `vagrant up`
 * Connect to the VM by typing `vagrant ssh`   
 Ask for help if you don’t end up with a prompt like  
 `vagrant@camper:~$ `  ← when you see this,  
-you’re ready for the tutorial exercises.
+  you’re ready for the tutorial exercises.
