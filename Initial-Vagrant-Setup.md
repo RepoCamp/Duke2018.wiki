@@ -1,5 +1,6 @@
 ## From a Thumbdrive
-* Install Vagrant & VirtualBox if you haven’t (on the thumbdrive)
+* Install Vagrant & VirtualBox if you haven’t 
+  (use the copies on the thumbdrive to save WIFI bandwidth)
 * Copy the `tutorial` folder from the thumbdrive to your laptop
 * Open a terminal window and change to the `tutorial/vagrant` directory
 * Start the VM by typing `vagrant up`
