@@ -35,13 +35,13 @@ Welcome to the Spring 2018 Samvera Camp Portland wiki!
   * Team Development
 
 ### Day Three Afternoon
-  * Team Standup
+  * [Team Standup](Daily-Standup)
   * Continue Team Development
   * Demo Prep & Team Demos
 
 ### Day Four Morning - *THURSDAY*
   * Samvera in Production
-  * Team Standup
+  * [Team Standup](Daily-Standup)
   * Team Development
 
 ### Day Four Afternoon
