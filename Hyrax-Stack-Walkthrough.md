@@ -8,17 +8,25 @@ This guide assumes you are staring with a template generated instance of Hyrax.
   * is stored in **Fedora** Commons
   * is indexed in **Solr**
 
-### Prerequisites 
-* Install and configure Hyrax with at least one work type
-* Set background jobs to run inline or start background workers
-* Start Solr, Fedora, and Rails web server `HOST='0.0.0.0' rails hydra:server`
+## Lesson Setup 
+* Clone this repository and check out the lesson:  
+  `git clone -b walkthrough https://github.com/RepoCamp/ohsu2018.git && cd ohsu2018`  
+* Update dependencies:  
+  `bundle install`
+* Run migrations:  
+  `rails db:migrate`
+* Sart the development environment servers:  
+  `rails hydra:server`  
+  This launches development instances of Solr, Fedora, and your web application server
+* Create the default Admin Set:  
+  `rails hyrax:default_admin_set:create`
 
 ## Steps
 1. Inspect an empty repository  
 You rarely see this in the real world...
     * **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the search icon  
         *you should see a message like "No results found for your search"*  
-    * **Code:** in a new window, `rails console`, then enter `Etd.count`, then `Collection.count`  
+    * **Code:** in a new terminal window, `rails console`, then enter `Work.count`, then `Collection.count`  
         *both should return 0*  
     * **Fedora:** go to [http://localhost:8984/rest/](http://localhost:8984/rest/)  
         *check the number of children*  
@@ -33,23 +41,23 @@ You rarely see this in the real world...
     1. Enter your chosen e-mail and password
     1. If you're not already there, click on the [Dashboard](http://localhost:3000/dashboard?locale=en)
        link to go to your user dashboard
-    1. Click on the [Create Work](http://localhost:3000/concern/etds/new?locale=en) link
+    1. Click on the [Create Work](http://localhost:3000/concern/works/new?locale=en) link
        to add a new item to the repository  
        *Notice the Requirements section in the* **SAVE WORK** *panel*
     1. Fill out the fields marked with blue `required` labels  
        *Notice the Requirements section in the* **SAVE WORK** *panel*
-    1. Click on the [Files](http://localhost:3000/concern/etds/new?locale=en#files) tab
+    1. Click on the [Files](http://localhost:3000/concern/works/new?locale=en#files) tab
     1. Click on the **+ Add Files** button and select a file to upload  
        *NOTE: there are sample files to use in your `tutorial/samples` folder*  
        *Notice the Requirements section in the* **SAVE WORK** *panel*
     1. Click the checkbox for the deposit agreement and click the **SAVE** button
-    1. Wait a second and take a look at your new ETD!
+    1. Wait a second and take a look at your new Work!
 
 1. Now that you have something in your repository, let's take a look at it
     * **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the search icon  
         *you should see your new item listed in the results along with a facet list to the left*  
-    * **Code:** check `Etd.count`, then `Collection.count` again  
-        *you now have 1 Etd and no collections*  
+    * **Code:** check `Work.count`, then `Collection.count` again  
+        *you now have 1 work and no collections*  
     * **Fedora:** go to [http://localhost:8984/rest/](http://localhost:8984/rest/) and you'll see a new child container.  
         Click on the link to [http://localhost:8984/rest/dev](http://localhost:8984/rest/dev) and take a look  
         *note the number of children in this container*  
@@ -57,10 +65,10 @@ You rarely see this in the real world...
         *check whether the document counts under "Statistics" has changed*
 
 1. Find a work by it's ID
-    * **User Interface:** go to http://localhost:3000/concerns/etds/**ID**
-    * **Code:** `e = Etd.find(id)`  
-    * **Fedora:** First find the work using the rails console, the get a link to it using `e.uri`
-    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)  
+    * **User Interface:** go to http://localhost:3000/concerns/works/**ID**
+    * **Code:** `w = Work.find(id)`  
+    * **Fedora:** First find the work using the rails console, the get a link to it using `w.uri`
+    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development/query](http://localhost:8983/solr/#/hydra-development/query) enter `id:your_works_id_here` in the "q" field and click the "Execute Query" button 
 
 ## Exercises
 1. Add an optional field using the **User Interface**
@@ -91,14 +99,14 @@ Also see: [https://github.com/no-reply/sufia-profile/blob/master/profile.md](htt
     * What does the collection look like in **Fedora**?
     * What does the collection look like in **Solr**?
 
-1. Add an ETD to your collection using the **User Interface**
-    * What does the etd look like in **CODE**
+1. Add a new Work to your collection using the **User Interface**
+    * What does the Work look like in **CODE**
     * What does the collection look like now in **Code**?
     * What does the collection look like now in **Fedora**?
     * What does the collection look like now in **Solr**?
-    * What does the etd look like in **Solr**?
+    * What does the Work look like in **Solr**?
 
-1. Attach and image to an ETD using the UI.  Then look at FileSets (`#file_sets`) and Files (`#files`) in the rails console
+1. Attach and image to an Work using the UI.  Then look at FileSets (`#file_sets`) and Files (`#files`) in the rails console
     1. Find the original file_name
     1. Display the width, height, color_space, profile_name, size, mime_type, fits_version
     1. Inspect the content
