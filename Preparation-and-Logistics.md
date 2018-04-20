@@ -8,6 +8,10 @@
 * CAMPUS MAP: [basic](https://www.ohsu.edu/xd/about/visiting/upload/HCM_3072719_OHSU_ext_map_BW_8-5x11_2017_.pdf) and [interactive](http://www.ohsu.edu/map/?id=439&mrkIid=32185)  
 * WIFI SSID: Will be provided in-class 
 
+## Schedule
+  * Camp will be held 9:00am - 4:30pm Monday through Thursday
+  * Camp facilitators will hold office hours from 8:00am-9:00am each day before class
+
 ## Prerequisites  
 * If you have never used Ruby, visit http://tryruby.org for an interactive tutorial.
 * We will provide a VirtualBox VM with everything you need for development, if you have time please install current versions of [Virtualbox](https://www.virtualbox.org) and [Vagrant](https://www.vagrantup.com/downloads.html) ahead of time.  
