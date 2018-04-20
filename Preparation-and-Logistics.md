@@ -5,7 +5,7 @@
 
 ## Schedule
   * Camp will be held 9:00am - 4:30pm Monday through Thursday
-  * Camp facilitators will hold office hours from 8:00am-9:00am each day before class
+  * Camp facilitators will hold office hours from 8:00am-9:00am Tuesday, Wednesday, and Thursday before class
 
 ## Supplies
 Please bring the following items with you to the classroom
