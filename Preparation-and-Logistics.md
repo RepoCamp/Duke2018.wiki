@@ -14,10 +14,12 @@ Please bring the following items with you to the classroom
 * Water bottle or travel mug
 
 ## Pre-Class Homework  
-* We will provide a VirtualBox VM with everything you need for development, if you have time please install current versions of [Virtualbox](https://www.virtualbox.org) and [Vagrant](https://www.vagrantup.com/downloads.html) ahead of time.  
-NOTE: We’ll also have time in class to get your system setup and if you run into any problems, we’ll be there to help .  The provided VirtualBox image will have Ubuntu installed and the necessary tools to complete class exercises.
+* You'll need a [GitHub](https://github.com) account to complete the collaborative development exercises. Please sign up if you don't already have an account. 
+* We will provide a VirtualBox VM with everything you need for development on the first day of class; however, if you have time please install current versions of [Virtualbox](https://www.virtualbox.org) and [Vagrant](https://www.vagrantup.com/downloads.html) ahead of time.  
 * You'll also need a text editor or IDE to edit your rails application.  We like [TextMate](https://macromates.com), [Atom](https://atom.io), [RubyMine](https://www.jetbrains.com/ruby/), but any good text editor you're comfortable with will do.  Syntax highlighting and code completion are nice features to have.  We even have friends who use [Emacs](https://www.gnu.org/software/emacs/) and [vim](https://www.vim.org)!
 * If you have never used Ruby, visit http://tryruby.org for an interactive tutorial.
+
+**NOTE:** We’ll also have plenty of time in class to help get you setup.  If you run into any problems, we’ll be there to help .  
 
 ## Local Info
 *Pending*
