@@ -6,7 +6,7 @@
 
 In this workshop, we're going to follow the practices recommended by [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development). That means we're going to be writing automated tests for each new feature we develop. In order to do that, we first need to set up an automated test suite.
 
-Hydra software uses [rspec](http://rspec.info/) for testing. When we generated a new Hyrax work type, we also auto-generated some rspec tests for that new work type. However, we need to do some setup before those tests will run.
+The Samvera community uses [rspec](http://rspec.info/) for testing rails applications. When we generated a new Hyrax work type, we also auto-generated some rspec tests for that new work type. However, we need to do some setup before those tests will run.
 
 1. Add rspec required gems to your `Gemfile` found in the root of your application, in one of the `group :development, :test` blocks:
     ```ruby
