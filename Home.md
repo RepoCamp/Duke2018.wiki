@@ -8,11 +8,9 @@ The goal of Samvera Camp is to introduce new developers to the skills and tools 
 
 ## Day One Morning - *MONDAY*
   * [Rails for Zombies](http://railsforzombies.org)
-  * [Virtual Machine Setup](Initial-Vagrant-Setup)
 
 ## Day One Afternoon
   * [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
-  * [Generate a Hyrax 2.x application](Vagrant-Based-Hyrax-Setup)
 
 ## Day Two Morning - *TUESDAY*
   * [Add a metadata field part 1](Add-a-metadata-field,-with-feature-and-unit-tests)
