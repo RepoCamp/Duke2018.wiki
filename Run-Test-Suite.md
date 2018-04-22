@@ -1,38 +1,48 @@
-## Goals:
+## Goals
 
-  * [Run a local test suite](#run-a-local-test-suite)
+  * Set up the application for RSpec
+  * Run the local test suite
 
-### Run a local test suite
+## Set up RSpec
 
 In this workshop, we're going to follow the practices recommended by [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development). That means we're going to be writing automated tests for each new feature we develop. In order to do that, we first need to set up an automated test suite.
 
-The Samvera community uses [rspec](http://rspec.info/) for testing rails applications. When we generated a new Hyrax work type, we also auto-generated some rspec tests for that new work type. However, we need to do some setup before those tests will run.
+The Samvera community uses [RSpec](http://rspec.info/) for testing rails applications. When we generated a new Hyrax work type, we also auto-generated some rspec tests for that new work type. However, we need to do some setup before those tests will run.
 
-1. Add rspec required gems to your `Gemfile` found in the root of your application, in one of the `group :development, :test` blocks:
+1. Ensure the RSpec required gems are included in your `Gemfile`.  The file is found in the root of your rails application.  Look for a block beginning with `group :development, :test do`.  The order of the gems isn't important and you may see other gems listed too.
     ```ruby
       group :development, :test do
         # Call 'byebug' anywhere in the code to stop execution and get a debugger console
         gem 'byebug', platform: :mri
-        gem 'capybara'
+        gem 'capybara', '~> 2.13'
         gem 'database_cleaner'
         gem 'rspec', "~> 3.5"
         gem 'rspec-rails', "~> 3.5"
         gem 'shoulda-matchers'
       end
     ```
-1. Run `bundle install` to make sure those gems are installed
-1. Add [this `rails_helper.rb` file](https://github.com/RepoCamp/oxford2017/blob/setup_test_suite/spec/rails_helper.rb) to the `spec` folder
-1. Add [this `spec_helper.rb` file](https://github.com/RepoCamp/oxford2017/blob/setup_test_suite/spec/spec_helper.rb) to the `spec` folder
-1. Edit `config/solr_wrapper_test.yml` and `config/fcrepo_wrapper_test.yml` to add this line (so they will use our already downloaded version of the software):
-    ```
-    download_dir: /var/tmp
-    ```
-1. Add [this `ci.rake` file](https://github.com/RepoCamp/oxford2017/blob/setup_test_suite/lib/tasks/ci.rake) to `lib/tasks`
-1. Run `rake ci`. You should see a passing test suite.
+1. Run `bundle install` to make sure those gems are installed.  It's good practice to run this anytime you make changes to your `Gemfile`.
+1. Add [this `rails_helper.rb` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/spec/rails_helper.rb) to the `spec` folder
+1. Add [this `spec_helper.rb` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/spec/spec_helper.rb) to the `spec` folder
+1. Add [this `ci.rake` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/lib/tasks/ci.rake) to the `lib/tasks` folder
 
-**Note:** You can see everything we just changed, compared to our base application, [here](https://github.com/RepoCamp/oxford2017/compare/setup_test_suite). You can check out a version of our test application with a working test suite [here](https://github.com/RepoCamp/oxford2017/tree/setup_test_suite).
+**Note:** You can see everything we just changed, compared to our base application, [here](https://github.com/RepoCamp/ohsu2018/compare/walkthrough...ci_setup). You can check out a version of our test application with a working test suite using `git checkout ci_setup`.
 
-**For discussion:**
+## Run the test suite
+### Option One: start servers as needed 
+*This is useful with CI services like [TravisCI](https://travis-ci.org)*
+1. Run `bundle exec rake ci`. You should see a passing test suite.
+
+### Option Two: keep test servers running in the background
+*This is useful if you want to run single tests, or run tests often and don't want the overhead of starting Solr and Fedora each time*
+1. In a new terminal session, start the test servers and keep them running:  
+`bundle exec rake hydra:test_server`
+1. In your main terminal session, run your test suite  
+`bundle exec rake spec`
+1. You can run a single test like this  
+`bundle exec rake spec SPEC=./spec/models/work_spec.rb:6`
+
+## For discussion
 
 * Compare the structure of our `/spec` directory to our `app` directory
 * What is a rake task? What kinds of jobs make good rake tasks?
@@ -40,5 +50,3 @@ The Samvera community uses [rspec](http://rspec.info/) for testing rails applica
 * CI stands for "continuous integration". What does that mean? How might we run this automatically? (e.g., travis-ci)
 * What does "pending" mean in the context of our test suite?
 * What does that `Randomized with seed` line mean? What are we randomizing and why?
-
-Next: [Add a metadata field](4.-Add-a-metadata-field,-with-feature-and-unit-tests)
