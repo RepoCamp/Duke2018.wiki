@@ -30,10 +30,11 @@
     1. Try `bundle exec rake ci` again and things should work; if not, ask for help.
 
 * Wipe everything out and start over
-    1. On your host system, open a terminal window and switch to your vagrant directory  
+    1. On your host system, open a terminal window and switch to your vagrant directory    
     `cd [path-on-your-local-system]/vagrant`
     1. Kill the Vagrant virtual machine
     `vagrant destroy` - *answer 'y' when prompted*
-    1. *OPTIONAL WITH FIRE* Remove the base virtual machine
+    1. *OPTIONAL WITH FIRE*  
+    Remove the base virtual machine  
     `vagrant box remove --all camper`
     1. Follow the [Initial Vagrant Setup](Initial-Vagrant-Setup) instructions again
