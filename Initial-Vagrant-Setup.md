@@ -53,4 +53,4 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
   * Add your git display name  
   `git config --global user.name "Camper, Happy"`
   * Add the e-mail associated with your GitHub account  
-  `git config --global user.email "snacks@curationexperts.com"
+  `git config --global user.email "snacks@curationexperts.com"`
