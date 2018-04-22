@@ -47,3 +47,10 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
   * Ruby: `ruby --version` --> 2.3.4p301
   * Rails: `rails --version` --> 5.1.6
   * RVM: `rvm --version` --> 1.29.3
+
+## Add your git identity in the VM
+* From the **vagrant@camper:~$** prompt in your VM, set your git identity
+  * Add your git display name  
+  `git config --global user.name "Camper, Happy"`
+  * Add the e-mail associated with your GitHub account  
+  `git config --global user.email "snacks@curationexperts.com"
