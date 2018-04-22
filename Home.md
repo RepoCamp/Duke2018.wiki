@@ -12,6 +12,7 @@ The goal of Samvera Camp is to introduce new developers to the skills and tools 
 
 ## Day One Afternoon
   * [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
+  * [Run Test Suite](Run-Test-Suite)
 
 ## Day Two Morning - *TUESDAY*
   * [Add a metadata field part 1](Add-a-metadata-field,-with-feature-and-unit-tests)
