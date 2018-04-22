@@ -6,6 +6,13 @@
 * Connect to the VM
     1. Type `vagrant ssh` from the directory with your Vagrantfile in it
 
+* Editing files
+    1. This tutorial assumes that you run the examples within your virtual machine from the `/vagrant/ohsu2018` directory
+    1. The entire `/vagrant` directory in your virtual machine (guest) is shared to your laptop (host), 
+       so you can use your favorite [editor or IDE](Additional-Resources#editors-and-integrated-development-environments) 
+       to edit files easily at `path-you-copied-to-on-your-host-system/vagrant/ohsu2018`
+    1. Inside the guest machine, you can also use linux editors like `vim` and `nano` to edit files.
+
 * Start a rails console
     1. Make sure you're connected to the VM
     1. Type `cd /vagrant/ohsu2018` to change directory to the root of your rails application
