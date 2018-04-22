@@ -21,12 +21,12 @@ This guide walks you through the steps to set up a template generated instance o
     ```
 1. Generate a Hyrax application using the basic application template  
     ```
-    rails _5.1.3_ new hyrax-demo -m https://raw.githubusercontent.com/samvera/hyrax/v2.0.0.beta1/template.rb
+    rails _5.1.6_ new hyrax-demo -m https://raw.githubusercontent.com/samvera/hyrax/v2.0.0.beta1/template.rb --no-spring
     ```
     >NOTE: using the template file above to set up your application is equivalent to running the following individual commands
-    >1. Run `rails _5.1.3_ new hyrax-demo`
+    >1. Run `rails _5.1.6_ new hyrax-demo --no-spring`
     >1. `cd hyrax-demo`
-    >1. Add `gem 'hyrax', '2.0.0.beta1'` to your Gemfile
+    >1. Add `gem 'hyrax', '2.1.0.beta2'` to your Gemfile
     >1. `bundle install`
     >1. `rails g hyrax:install -f`
     >1. `rails db:migrate`
@@ -50,7 +50,7 @@ This guide walks you through the steps to set up a template generated instance o
     ```
 1. Point your fedora config at the local (already downloaded) fedora instance in `/var/tmp` by adding these lines to the end of `hyrax-demo/.fcrepo_wrapper`:
     ```
-    version: 4.7.4
+    version: 4.7.5
     download_dir: /var/tmp
     ```
 1. Start Solr, Fedora, and Web servers in a new terminal window.  You'll want to leave these running in a separate window while you use your first terminal session for command line exercises in the tutorials.
@@ -61,14 +61,14 @@ This guide walks you through the steps to set up a template generated instance o
     then, in the new terminal session after you ssh
     ```
     cd /vagrant/hyrax-demo
-    rails hydra:server
+    bundle exec rails hydra:server
     ```
     >NOTE: alternatively you can start services individually and send them to the background:
     >```
     >cd /vagrant/hyrax-demo
     >solr_wrapper &
     >fcrepo_wrapper &
-    >rails s -b 0.0.0.0 &
+    >bundle exec rails server &
     >```
     Leave this session running for the rest of the tutorial. Hold down Ctrl-C to stop the servers, 
     and type `exit` when you’re done with the terminal window. You can now use your primary terminal window for the remaining exercises.
@@ -76,13 +76,13 @@ This guide walks you through the steps to set up a template generated instance o
     ```
     rails hyrax:default_admin_set:create
     ```
-1. Create an ETD work type to be used in future tutorials. To generate a new work type, we follow [the instructions on the Hyrax github page](https://github.com/projecthydra-labs/hyrax#generate-a-work-type). In this case, our work type will be Etd (an acronym that stands for "Electronic Theses and Dissertations).
+1. Create a *Work* work type to be used in future tutorials. To generate a new work type, we follow [the instructions on the Hyrax github page](https://github.com/projecthydra-labs/hyrax#generate-a-work-type). In this case, our work type will be *Work*.
     ```
-    rails generate hyrax:work ETD
+    rails generate hyrax:work Work
     ```
     Restart rails after generating a new work type, if rails was running already.
 
-1. Open a browser window and go to [`http://localhost:3000`](http://localhost:3000). You should be able to create an account and log in. Once you have logged in, go to [`http://localhost:3000/concern/etds/new`](http://localhost:3000/concern/etds/new). You should be able to submit a new ETD object.
+1. Open a browser window and go to [`http://localhost:3000`](http://localhost:3000). You should be able to create an account and log in. Once you have logged in, go to [`http://localhost:3000/concern/etds/new`](http://localhost:3000/concern/etds/new). You should be able to submit a new Work object.
 
 ## Sample Code
-To see the sample application at this stage, go to <https://github.com/RepoCamp/oxford2017/tree/1_initial_app_setup>
+To see the sample application at this stage, go to <https://github.com/RepoCamp/ohsu2018/tree/walkthrough>
