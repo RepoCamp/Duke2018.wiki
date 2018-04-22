@@ -8,9 +8,9 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
 
 ### Prerequisites 
 
-* Recent version of VirtualBox Installed
-* Recent version of Vagrant Installed
-* A [Vagrantfile](http://camp.curationexperts.com/Vagrantfile) which loads a VM preloaded with the Hyrax perquisites  
+* At least 4MB of available RAM in your host system
+* A Recent version of [VirtualBox](https://www.virtualbox.org/wiki/Downloads) Installed
+* A Recent version of [Vagrant](https://www.vagrantup.com/downloads.html) Installed
 
 ## Set up the VM from a Thumbdrive
 * Install Vagrant & VirtualBox if you haven’t already  
