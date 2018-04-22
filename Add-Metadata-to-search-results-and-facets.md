@@ -17,15 +17,15 @@ One of the requirements of [our ticket](https://waffle.io/curationexperts/laevig
 
 You might be able to guess by now, the first thing we'll do is write a feature spec.
 
-  1. Copy [this `search_etd_spec.rb` file from github](https://github.com/RepoCamp/oxford2017/blob/master/spec/features/search_etd_spec.rb) to `spec/features`
+  1. Copy [this `search_work_spec.rb` file from github](https://github.com/RepoCamp/oxford2017/blob/master/spec/features/search_work_spec.rb) to `spec/features`
   2. Run your test suite. Everything should pass. This feature spec describes the
   search functionality as it currently exists.
-  3. Edit `search_etd_spec.rb` and add a line to check for your new metadata field,
+  3. Edit `search_work_spec.rb` and add a line to check for your new metadata field,
   like this:
   ```ruby
-    expect(page).to have_content etd.degree.first
+    expect(page).to have_content work.degree.first
   ```
-  4. Run your test suite again. That test should now fail with the message `Failure/Error: expect(page).to have_content etd.degree.first`
+  4. Run your test suite again. That test should now fail with the message `Failure/Error: expect(page).to have_content work.degree.first`
 
 #### Add our metadata field to Blacklight config
 
@@ -46,19 +46,19 @@ This time, we're not just going to look for whether our `degree` field shows up 
   1. Add these lines to the end of your search feature spec:
   ```ruby
   expect(page).to have_xpath("//h3", text: "Creator")
-  expect(page).to have_link(etd.creator.first, class: "facet_select")
+  expect(page).to have_link(work.creator.first, class: "facet_select")
   ```
-  2. Run your test suite (`bundle exec rake ci`). Everything should pass. These lines describe functionality that already exists on your search results page.
+  2. Run your test suite (`rails ci`). Everything should pass. These lines describe functionality that already exists on your search results page.
   3. Now add a test for new behavior that doesn't exist yet:
   ```ruby
   expect(page).to have_xpath("//h3", text: "Degree")
-  expect(page).to have_link(etd.degree.first, class: "facet_select")
+  expect(page).to have_link(work.degree.first, class: "facet_select")
   ```
   4. Run your test suite again and your search feature will fail
 
 ### Index the metadata field as facetable
 
-  1. Edit `app/models/etd.rb`. Change the way `degree` is indexed to include `:facetable`:
+  1. Edit `app/models/work.rb`. Change the way `degree` is indexed to include `:facetable`:
   ```ruby
     property :degree, predicate: "http://vivoweb.org/ontology/core#AcademicDegree" do |index|
       index.as :stored_searchable, :facetable

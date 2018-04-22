@@ -1,8 +1,8 @@
-Agile teams use daily standups as a lightweight means to ensure the effective flow of information throughout the team.  While every team develops their own specific standup patterns and rituals, most aim for a quick (under 15 minutes) report-in from every member of the team.  
+Agile teams use daily standups as a lightweight means to ensure the effective flow of information throughout the team.  While every team develops their own specific standup patterns and rituals, most aim for a quick (under 15 minutes) meeting in which every team member shares their status following the pattern below.
 
 ## Stand-Up
-* ### What did you get done? 
-  (between the last stand up and now)
+* ### What did you get done?
+  (between the last standup and now)
 * ### What do you plan on doing next?
 * ### Do you have any blockers?
 

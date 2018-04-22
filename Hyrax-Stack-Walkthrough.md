@@ -1,96 +1,97 @@
-This guide assumes you are staring with a template generated instance of Hyrax. 
+This guide assumes you are staring with a template-generated instance of Hyrax.
 
 ## Goals:
 
 * Understand the way an item in Hyrax
-  * is displayed in the **User Interface**, 
-  * is represented in the application **Code** 
-  * is stored in **Fedora** Commons
+  * is displayed in the **User Interface**,
+  * is represented in the application **Code**
+  * is stored in **Fedora**
   * is indexed in **Solr**
 
-## Lesson Setup 
-* If you're running in a VM, change to the */vagrant* directory  
+## Lesson Setup
+
+* If you're running in a VM, change to the `/vagrant` directory
   `cd /vagrant`
-* Clone this repository and check out the lesson:  
-  `git clone -b walkthrough https://github.com/RepoCamp/ohsu2018.git && cd ohsu2018`  
-* Update dependencies:  
+* Clone this repository and check out the lesson:
+  `git clone -b walkthrough https://github.com/RepoCamp/ohsu2018.git && cd ohsu2018`
+* Update dependencies:
   `bundle install`
-* Run migrations:  
-  `bundle exec rails db:migrate`
-* Sart the development environment servers:  
-  `bundle exec rails hydra:server`  
-  >This launches development instances of Solr, Fedora, and your web application server. You'll leave the servers running in this terminal window for the rest of this lesson.  You can check back here to see output from the rails server.
-* Open a new terminal window, login to the VM and change to the *ohsu2018* directory  
-  `# in a new terminal window`  
-  `vagrant ssh`  
+* Run migrations:
+  `rails db:migrate`
+* Sart the development environment servers:
+  `rails hydra:server`
+  >This launches development instances of Solr, Fedora, and your web application server. You'll leave the servers running in this terminal window for the rest of this lesson. You can check back here to see output from the Rails server.
+* Open a new terminal window, login to the VM, and change to the `ohsu2018` directory
+  `# in a new terminal window`
+  `vagrant ssh`
   `cd /vagrant/ohsu2018`
-* Create the default Admin Set:  
-  `bundle exec rails hyrax:default_admin_set:create`
+* Create the default Admin Set (an administrative collection -- every work instance deposited must belong to one and only one Admin Set):
+  `rails hyrax:default_admin_set:create`
 
 ## Steps
-1. Inspect an empty repository  
+
+1. Inspect an empty repository
 You rarely see this in the real world...
-    * **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the blue search button labelled *Go*  
-        *you should see a message like "No results found for your search"*  
-    * **Code:** in a new terminal window, `rails console`, then enter `Work.count`, then `Collection.count`  
-        *both should return 0*  
-    * **Fedora:** go to [http://localhost:8984/rest/dev](http://localhost:8984/rest/dev)  
-        *check the number of children - what does it look like they are?*  
-    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)  
+    * **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the blue search button labeled `Go`
+        *you should see a message like "No results found for your search"*
+    * **Code:** in a new terminal window, `rails console`, then enter `Work.count`, then `Collection.count`
+        *both should return 0*
+    * **Fedora:** go to [http://localhost:8984/rest/dev](http://localhost:8984/rest/dev)
+        *check the number of children - what does it look like they are?*
+    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)
         *note the document counts under "Statistics" - what shows up when you [search Solr](http://localhost:8983/solr/hydra-development/select?indent=on&q=*:*&wt=json)?*
 
 1. Set up a user and create a work using the **User Interface**
-    1. Go to go to [http://localhost:3000](http://localhost:3000), click on the
-       [Login](http://localhost:3000/users/sign_in?locale=en) link in the upper right hand corner
-    1. If you haven't created a user yet, click the [Sign up](http://localhost:3000/users/sign_up?locale=en) 
-       link just below the login button
+    1. Go to [http://localhost:3000](http://localhost:3000), click on the
+       [`Login` link](http://localhost:3000/users/sign_in?locale=en) in the upper right-hand corner
+    1. If you haven't created a user yet, click the [`Sign up` link](http://localhost:3000/users/sign_up?locale=en)
+       just below the login button
     1. Enter your chosen e-mail and password
-    1. From your [Dashboard](http://localhost:3000/dashboard?locale=en) click on the [Works](http://localhost:3000/dashboard/my/works?locale=en) link in the left-hand navigation bar
-    1. Click on the [Add new work](http://localhost:3000/concern/works/new?locale=en) button
-       to add a new item to the repository  
+    1. From your [Dashboard](http://localhost:3000/dashboard?locale=en), click on the [`Works` link](http://localhost:3000/dashboard/my/works?locale=en) in the left-hand navigation bar
+    1. Click on the [`Add new work` button](http://localhost:3000/concern/works/new?locale=en) to add a new item to the repository
        *Notice the Requirements section in the* **SAVE WORK** *panel*
-    1. Fill out the fields marked with blue `required` labels  
+    1. Fill out the fields marked with blue `required` labels
        *Notice the Requirements section in the* **SAVE WORK** *panel*
     1. Click on the `Files` tab
-    1. Click on the **+ Add Files** button and select a file to upload  
-       *NOTE: if you copied files from a thumb-drive, there are sample files to use in your `tutorial/vagrant/samples-assets` folder*  
+    1. Click on the **+ Add Files** button and select a file to upload
+       *NOTE: if you copied files from a thumb-drive, there are sample files to use in your `tutorial/vagrant/samples-assets` folder*
        *Notice the Requirements section in the* **SAVE WORK** *panel*
     1. Click the checkbox for the deposit agreement and click the **SAVE** button
     1. Wait a second and take a look at your new Work!
 
 1. Now that you have something in your repository, let's take a look at it
-    * **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the search icon  
-        *you should see your new item listed in the results along with a facet list to the left*  
-    * **Code:** from the rails console, check `Work.count`, then `Collection.count` again  
-        *you now have 1 work and no collections*  
-    * **Fedora:** go to [http://localhost:8984/rest/dev](http://localhost:8984/rest/dev)  
-        *note the number of new children in this container - can you figure out what any of them are?*  
-    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)  
+    * **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the search icon
+        *you should see your new item listed in the results along with a facet list to the left*
+    * **Code:** from the Rails console, check `Work.count`, then `Collection.count` again
+        *you now have 1 work and no collections*
+    * **Fedora:** go to [http://localhost:8984/rest/dev](http://localhost:8984/rest/dev)
+        *note the number of new children in this container - can you figure out what any of them are?*
+    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)
         *check whether the document counts under "Statistics" has changed*
 
-1. Find a work by it's ID  
-    *Do a search from the user interface and click on your work, you can read the `id` from the work's URL*  
+1. Find a work by its identifier
+    *Do a search from the user interface and click on your work, you can read the `id` from the work's URL*
 
-    * **User Interface:** go to http://localhost:3000/concerns/works/[id]
-    * **Code:** `w = Work.find(id)`  
-    * **Fedora:** First find the work using the rails console, the get a link to it using `w.uri`
-    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development/query](http://localhost:8983/solr/#/hydra-development/query) enter `id:your_works_id_here` in the "q" field and click the "Execute Query" button 
+    * **User Interface:** go to http://localhost:3000/concerns/works/IDENTIFIER
+    * **Code:** `w = Work.find(id)`
+    * **Fedora:** First find the work using the Rails console, the get a link to it using `w.uri`
+    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development/query](http://localhost:8983/solr/#/hydra-development/query) enter `id:your_work_id_here` in the `q` field and click the "Execute Query" button
 
 ## Exercises
 1. Add an optional field using the **User Interface**
-    * Verify the change in the **Code**.  *HINT* use the ID in the url and use it to find the item using the console.  
-    You might need to use the `.reload` method to refresh attributes in memory.
+    * Verify the change in the **Code**.  *HINT* use the ID in the url and use it to find the item using the console.
+    You might need to use the `.reload` method on your work to refresh attributes in memory.
     * Verify the change in **Fedora**.
     * Verify the change in **Solr**.
 
-1. What other fields are available? Does what you see in the **User Interface** match the code at [hyrax/basic_metadata.rb](https://github.com/projecthydra-labs/hyrax/blob/master/app/models/concerns/hyrax/basic_metadata.rb)?  
+1. What other fields are available? Does what you see in the **User Interface** match the code at [hyrax/basic_metadata.rb](https://github.com/samvera/hyrax/blob/master/app/models/concerns/hyrax/basic_metadata.rb)?
 Also see: [https://github.com/no-reply/sufia-profile/blob/master/profile.md](https://github.com/no-reply/sufia-profile/blob/master/profile.md)
 
 1. What happens when you add multiple entries for a field?
 
 1. What happens when you remove all the entries for a field?
 
-1. Add a second description using the console. *HINT* you'll need to use the `.save` method to make changes in memory permanent in Solr and Fedora.
+1. Add a second description using the console. *HINT* you'll need to use the `.save` method to make changes in memory persist to Solr and Fedora.
     * Verify the change in the **User Interface**.
     * Verify the change in **Fedora**.
     * Verify the change in **Solr**.
@@ -112,9 +113,9 @@ Also see: [https://github.com/no-reply/sufia-profile/blob/master/profile.md](htt
     * What does the collection look like now in **Solr**?
     * What does the Work look like in **Solr**?
 
-1. Attach and image to an Work using the UI.  Then look at FileSets (`#file_sets`) and Files (`#files`) in the rails console
-    1. Find the original file_name
-    1. Display the width, height, color_space, profile_name, size, mime_type, fits_version
+1. Attach and image to an Work using the UI.  Then look at FileSets (`#file_sets`) and Files (`#files`) in the Rails console
+    1. Find the original `file_name`
+    1. Display the `width`, `height`, `color_space`, `profile_name`, `size`, `mime_type`, `fits_version`
     1. Inspect the content
-    1. show predicate mappings inherited from Hydra::Works::Characterization::ImageSchema
-    https://github.com/projecthydra/hydra-works/blob/master/lib/hydra/works/characterization/schema/image_schema.rb
+    1. Show predicate mappings inherited from `Hydra::Works::Characterization::ImageSchema`
+    https://github.com/samvera/hydra-works/blob/master/lib/hydra/works/characterization/schema/image_schema.rb

@@ -7,9 +7,9 @@
 
 In this workshop, we're going to follow the practices recommended by [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development). That means we're going to be writing automated tests for each new feature we develop. In order to do that, we first need to set up an automated test suite.
 
-The Samvera community uses [RSpec](http://rspec.info/) for testing rails applications. When we generated a new Hyrax work type, we also auto-generated some rspec tests for that new work type. However, we need to do some setup before those tests will run.
+The Samvera community tends to use [RSpec](http://rspec.info/) for testing rails applications. When we generated a new Hyrax work type, we also auto-generated some RSpec tests for that new work type. However, we need to do some setup before those tests will run.
 
-1. Ensure the RSpec required gems are included in your `Gemfile`.  The file is found in the root of your rails application.  Look for a block beginning with `group :development, :test do`.  The order of the gems isn't important and you may see other gems listed too.
+1. Ensure the RSpec-required gems are included in your `Gemfile`.  The file is found in the root of your Rails application.  Look for a block beginning with `group :development, :test do`.  The order of the gems isn't important and you may see other gems listed too.
     ```ruby
       group :development, :test do
         # Call 'byebug' anywhere in the code to stop execution and get a debugger console
@@ -29,23 +29,23 @@ The Samvera community uses [RSpec](http://rspec.info/) for testing rails applica
 **Note:** You can see everything we just changed, compared to our base application, [here](https://github.com/RepoCamp/ohsu2018/compare/walkthrough...ci_setup). You can check out a version of our test application with a working test suite using `git checkout ci_setup`.
 
 ## Run the test suite
-### Option One: start servers as needed 
-*This is useful with CI services like [TravisCI](https://travis-ci.org)*
-1. Run `bundle exec rake ci`. You should see a passing test suite.
+### Option One: start servers as needed
+*This is useful with continuous integration (CI) services like [TravisCI](https://travis-ci.org)*
+1. Run `rails ci`. You should see a passing test suite.
 
 ### Option Two: keep test servers running in the background
 *This is useful if you want to run single tests, or run tests often and don't want the overhead of starting Solr and Fedora each time*
-1. In a new terminal session, start the test servers and keep them running:  
-`bundle exec rake hydra:test_server`
-1. In your main terminal session, run your test suite  
-`bundle exec rake spec`
-1. You can run a single test like this  
-`bundle exec rake spec SPEC=./spec/models/work_spec.rb:6`
+1. In a new terminal session, start the test servers and keep them running:
+`rails hydra:test_server`
+1. In your main terminal session, run your test suite
+`rails spec`
+1. You can run a single test like this
+`rails spec SPEC=./spec/models/work_spec.rb:6`
 
 ## For discussion
 
 * Compare the structure of our `/spec` directory to our `app` directory
-* What is a rake task? What kinds of jobs make good rake tasks?
+* What is a rake task? What kinds of jobs make good tasks?
 * Let's read through the `ci.rake` file together. What is it doing?
 * CI stands for "continuous integration". What does that mean? How might we run this automatically? (e.g., travis-ci)
 * What does "pending" mean in the context of our test suite?
