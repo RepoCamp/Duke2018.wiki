@@ -23,9 +23,9 @@ You might be able to guess by now, the first thing we'll do is write a feature s
   3. Edit `search_work_spec.rb` and add a line to check for your new metadata field,
   like this:
   ```ruby
-    expect(page).to have_content work.degree.first
+    expect(page).to have_content work.year.first
   ```
-  4. Run your test suite again. That test should now fail with the message `Failure/Error: expect(page).to have_content work.degree.first`
+  4. Run your test suite again. That test should now fail with the message `Failure/Error: expect(page).to have_content work.year.first`
 
 #### Add our metadata field to Blacklight config
 
@@ -34,14 +34,14 @@ fields are being displayed in the search results, we have to update the applicat
 
   1. Edit app/controllers/catalog_controller.rb and look for the section including add_index_field statements. Add the following:
   ```ruby
-    config.add_index_field solr_name("degree", :stored_searchable), label: "Degree"
+    config.add_index_field solr_name("year", :stored_searchable), label: "Year"
   ```
   2. Run your test suite again, and your search feature should now pass.
 
 ## Make a field facetable
 ### Edit the search feature spec
 
-This time, we're not just going to look for whether our `degree` field shows up in the search results, we're going to make it a facetable field, and make it appear in the left hand facets menu.
+This time, we're not just going to look for whether our `year` field shows up in the search results, we're going to make it a facetable field, and make it appear in the left hand facets menu.
 
   1. Add these lines to the end of your search feature spec:
   ```ruby
@@ -51,23 +51,23 @@ This time, we're not just going to look for whether our `degree` field shows up 
   2. Run your test suite (`rails ci`). Everything should pass. These lines describe functionality that already exists on your search results page.
   3. Now add a test for new behavior that doesn't exist yet:
   ```ruby
-  expect(page).to have_xpath("//h3", text: "Degree")
-  expect(page).to have_link(work.degree.first, class: "facet_select")
+  expect(page).to have_xpath("//h3", text: "Year")
+  expect(page).to have_link(work.year.first, class: "facet_select")
   ```
   4. Run your test suite again and your search feature will fail
 
 ### Index the metadata field as facetable
 
-  1. Edit `app/models/work.rb`. Change the way `degree` is indexed to include `:facetable`:
+  1. Edit `app/models/work.rb`. Change the way `year` is indexed to include `:facetable`:
   ```ruby
-    property :degree, predicate: "http://vivoweb.org/ontology/core#AcademicDegree" do |index|
+    property :year, predicate: "http://www.europeana.eu/schemas/edm/year" do |index|
       index.as :stored_searchable, :facetable
     end
   ```
   2. Edit `app/controllers/catalog_controller.rb` and around line 46 add this line,
   right under the Creator facet:
   ```ruby
-  config.add_facet_field solr_name("degree", :facetable), label: "Degree", limit: 5
+  config.add_facet_field solr_name("year", :facetable), label: "Year", limit: 5
   ```
   3. Run your test suite again and it should pass.
 
@@ -75,4 +75,4 @@ This time, we're not just going to look for whether our `degree` field shows up 
 
 ### Pair exercise
 
-We made one field into a facet. Choose either department or school and add a second metadata field. Or, define your own metadata field, as long as you pick something that can be a simple string.
+We made one field into a facet. Choose either extent or references and add a second metadata field. Or, define your own metadata field, as long as you pick something that can be a simple string.

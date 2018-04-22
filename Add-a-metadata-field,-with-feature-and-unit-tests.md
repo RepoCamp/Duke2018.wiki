@@ -48,38 +48,38 @@
 ### Add a metadata field
 
 A Work, in addition to title, creator, keyword, and the metadata fields that are common
-to all Hyrax objects, also has some special Work metadata. For a thesis or dissertation,
-we need to know the degree, department, and school associated with this document. Because Fedora 4 stores
+to all Hyrax objects, also has some special Work metadata. For our work,
+we need to know the year, extent (number of pages, or length of media), and referenced resources associated with this document. Because Fedora 4 stores
 content as linked data, we need to know not only the name of the field we want to add,
 but also the linked data predicate we should use. In this example, we're going to add:
 
-  * degree: http://vivoweb.org/ontology/core#AcademicDegree
-  * department: http://vivoweb.org/ontology/core#AcademicDepartment
-  * school: http://vivoweb.org/ontology/core#School
+  * year: http://www.europeana.eu/schemas/edm/year
+  * references: http://purl.org/dc/terms/references
+  * extent: http://purl.org/dc/terms/extent
 
 **For discussion:**
 
-  * This is a real use case. Let's look at [the ticket in our issue tracker](https://waffle.io/curationexperts/laevigata/cards/58e4329a3fb2ef00880e5997).
+  * This is a real use case. Let's look at [a related ticket in our issue tracker](https://waffle.io/curationexperts/laevigata/cards/58e4329a3fb2ef00880e5997).
   * What makes a good ticket?
   * How do metadata decisions get made?
-  * How do you track them? See, e.g., this [spreadsheet from the Metadata Interest Working Group](https://docs.google.com/spreadsheets/d/13Y8iEqT2daThb6qqeKSsmZFKbPeDHhWGxXzfJWUAFSQ/edit#gid=854977831)
+  * How do you track them? See, *e.g.*, this [spreadsheet from the Metadata Interest Working Group](https://docs.google.com/spreadsheets/d/13Y8iEqT2daThb6qqeKSsmZFKbPeDHhWGxXzfJWUAFSQ/edit#gid=854977831)
 
 #### Add a new metadata field to our feature spec
 
   1. Add these lines to `spec/features/create_work_spec.rb`, after the "Rights statement" line:
   ```ruby
   click_link("Additional fields")
-  fill_in "Degree", with: "Bachelor of Arts with Honors"
+  fill_in "Year", with: "2005"
   ```
   2. Run your test suite again. It will fail with the error:
   ```ruby
   Capybara::ElementNotFound
-  Unable to find visible field "Degree" that is not disabled
+  Unable to find visible field "Year" that is not disabled
   ```
 
 #### Add a new metadata field to our model
 
-Recall that rails uses the "mvc" or "model view controller" pattern. In order to add
+Recall that Rails uses the MVC (model/view/controller) pattern. In order to add
 a field to our Work object, we first need to add it to the Work model.
 
 So far we've only been writing **feature** specs, also sometimes called integration tests.
@@ -95,33 +95,33 @@ For example, our `create_work_spec` feature is testing whether:
   7. that new page will contain the expected metadata
 
 In contrast, we are now going to write a **unit test**, which will only test one thing:
-Whether the Work model has a degree field.
+Whether the Work model has a year field.
 
   1. Open `spec/models/work_spec.rb`. Notice that this is a stub test that was auto-generated
   when we created our Work work type. Replace lines 6 - 8 (the bits inside the `RSpec.describe` block) with this:
   ```ruby
-    describe "#degree" do
+    describe "#year" do
       context "with a new Work" do
-        it "has no degree value when it is first created" do
+        it "has no year value when it is first created" do
           work = Work.new
-          expect(work.degree).to be_empty
+          expect(work.year).to be_empty
         end
       end
 
-      context "with a Work that has a degree defined" do
-        it "can set and retrieve a degree value" do
+      context "with a Work that has a year defined" do
+        it "can set and retrieve a year value" do
           work = Work.new
-          work.degree = ["Bachelor of Arts with Honors"]
-          expect(work.degree).to eq(["Bachelor of Arts with Honors"])
+          work.year = ["2005"]
+          expect(work.year).to eq(["2005"])
         end
       end
     end
   ```
   2. Run your test suite again. Now you have two failing tests! Our unit test is
-  failing with an error something like `method_missing: undefined method 'degree'`
+  failing with an error something like `method_missing: undefined method 'year'`
   3. Edit `app/models/work.rb` and add this line at the bottom of the class block, but *before* the line that says `  include ::Hyrax::BasicMetadata`:
   ```ruby
-  property :degree, predicate: "http://vivoweb.org/ontology/core#AcademicDegree"
+  property :year, predicate: "http://www.europeana.eu/schemas/edm/year"
 
   ```
   4. Run your test suite again. Now your unit test should pass. However, your feature test is still failing.
@@ -130,7 +130,7 @@ Whether the Work model has a degree field.
 
 * Why do we have feature tests and unit tests?
 * What is Capybara?
-* Why is the degree String in brackets?
+* Why is the year String in brackets?
 
 #### Add a new metadata field to our form
 
@@ -145,16 +145,16 @@ Now our Work model has the field we want to add, but that field isn't being show
     let(:form)    { described_class.new(work, ability, request) }
     it "has the expected terms" do
       expect(form.terms).to include(:title)
-      expect(form.terms).to include(:degree)
+      expect(form.terms).to include(:year)
     end
   ```
   2. Run your test suite and notice that the work_form_spec is now failing:
   ```
-  Failure/Error: expect(form.terms).to include(:degree)
+  Failure/Error: expect(form.terms).to include(:year)
   ```
   3. Edit `app/forms/hyrax/work_form.rb` and add this line:
   ```ruby
-  self.terms += [:degree]
+  self.terms += [:year]
   ```
   4. Run your test suite again (`rails ci`) and all your tests, including your feature test, should now pass.
 
@@ -167,4 +167,4 @@ You can see [all the changes made during this exercise on the github repo](https
 
 ### Pair exercise
 
-We added one metadata field here: degree. Choose either department or school and add a second metadata field. Or, define your own metadata field, as long as you pick something that can be a simple string.
+We added one metadata field here: year. Choose either extent or references and add a second metadata field. Or, define your own metadata field, as long as you pick something that can be a simple string.

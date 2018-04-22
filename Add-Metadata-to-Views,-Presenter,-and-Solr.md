@@ -23,14 +23,14 @@ In part one of this tutorial, we started by writing a feature spec for making a 
   1. Add your new metadata field to the show spec you just created. You'll need
   to add it in three places:
       1. As a let statement, where you define the value:
-         `let(:degree) { ['Bachelor of Arts with Honors'] }`
+         `let(:year) { ['2010'] }`
       1. In the Work.new block
       1. In the expectations
          See this [diff on github](https://github.com/RepoCamp/oxford2017/commit/9137015206b678cfcb1b2909d79f0ebf0751fada) for what it should look like when you're done.
   2. Run your test suite again (`rails ci` or `rspec spec` if you have left your test solr and fedora running). It should fail with the
-  message `Failure/Error: expect(page).to have_content work.degree.first`.
+  message `Failure/Error: expect(page).to have_content work.year.first`.
 
-This tells us that our test setup ran successfully (a Work was created with a degree
+This tells us that our test setup ran successfully (a Work was created with a year
 field) but the show page doesn't display that field yet.
 
 ### Modify the presenter for our Work class
@@ -57,14 +57,14 @@ end
 As always, we want to write our test first.
 
   1. Hyrax generated `app/presenters/hyrax/work_presenter.rb` and `spec/presenters/hyrax/work_presenter_spec.rb` for you when you created your Work work type. Open these files and take a look.
-  2. Edit `spec/presenters/hyrax/work_presenter_spec.rb`. It is only a stubbed spec right now. Replace it with [the `work_presenter_spec.rb` file on github](https://github.com/RepoCamp/oxford2017/blob/181b6fbac25c76259de45316e8694df38402808d/spec/presenters/hyrax/work_presenter_spec.rb). Note, our `degree` field has already been added to this file.
+  2. Edit `spec/presenters/hyrax/work_presenter_spec.rb`. It is only a stubbed spec right now. Replace it with [the `work_presenter_spec.rb` file on github](https://github.com/RepoCamp/oxford2017/blob/181b6fbac25c76259de45316e8694df38402808d/spec/presenters/hyrax/work_presenter_spec.rb). Note, our `year` field has already been added to this file.
   3. Run your test suite (`rails ci`). It will fail with the message
-  `Failure/Error: it { is_expected.to delegate_method(:degree).to(:solr_document) }`
+  `Failure/Error: it { is_expected.to delegate_method(:year).to(:solr_document) }`
   4. Add this line to your work_presenter.rb file:
   ```ruby
-    delegate :degree, to: :solr_document
+    delegate :year, to: :solr_document
   ```
-  5. Run your test suite again, and notice that our work_presenter_spec now passes. (Your show feature spec will still fail, because `degree` is not yet appearing on our show view.)
+  5. Run your test suite again, and notice that our work_presenter_spec now passes. (Your show feature spec will still fail, because `year` is not yet appearing on our show view.)
 
 **For discussion:** What does it mean to say that the method has been delegated to solr_document?
 
@@ -79,9 +79,9 @@ In order to use our custom presenter, our Work class has to know about it. Norma
 
 #### Add your field to the solr index
 
-  1. Edit `app/models/work.rb` and add instructions for how the `degree` field should be indexed:
+  1. Edit `app/models/work.rb` and add instructions for how the `year` field should be indexed:
   ```ruby
-    property :degree, predicate: "http://vivoweb.org/ontology/core#AcademicDegree" do |index|
+    property :year, predicate: "http://www.europeana.eu/schemas/edm/year" do |index|
       index.as :stored_searchable
     end
   ```
@@ -90,8 +90,8 @@ In order to use our custom presenter, our Work class has to know about it. Norma
 
   1. Edit `app/models/solr_document.rb` and add this method:
   ```ruby
-    def degree
-      self[Solrizer.solr_name('degree')]
+    def year
+      self[Solrizer.solr_name('year')]
     end
   ```
 
@@ -100,7 +100,7 @@ In order to use our custom presenter, our Work class has to know about it. Norma
   1. Copy [Hyrax's `app/views/hyrax/base/_attribute_rows.html.erb`](https://github.com/samvera/hyrax/blob/master/app/views/hyrax/base/_attribute_rows.html.erb) to the same directory structure in your app
   2. Edit your newly created local copy of `_attribute_rows.html.erb` to include your metadata field:
   ```
-    <%= presenter.attribute_to_html(:degree) %>
+    <%= presenter.attribute_to_html(:year) %>
   ```
   3. Run your test suite again (`rails ci`) and your feature test should now pass
 
@@ -110,4 +110,4 @@ You can see [all the changes made during this exercise on the github repo](https
 
 ### Pair exercise
 
-We added one metadata field here: degree. Choose either department or school and add a second metadata field. Or, define your own metadata field, as long as you pick something that can be a simple string.
+We added one metadata field here: year. Choose either extent or references and add a second metadata field. Or, define your own metadata field, as long as you pick something that can be a simple string.
