@@ -46,7 +46,9 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
 * From the **vagrant@camper:~$** prompt in your VM, check the installed versions by typing each of the following commands:
   * Ruby: `ruby --version` --> 2.3.4p301
   * Rails: `rails --version` --> 5.1.6
-  * RVM: `rvm --version` --> 1.29.3
+  * RVM: `rvm --version` --> 1.29.3  
+
+>If you don't see these versions, go back and check you completed each step above. If you're in class, don't hesitate to ask for help.
 
 ## Add your git identity in the VM
 * From the **vagrant@camper:~$** prompt in your VM, set your git identity
