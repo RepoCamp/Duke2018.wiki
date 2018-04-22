@@ -33,8 +33,7 @@
     1. On your host system, open a terminal window and switch to your vagrant directory  
     `cd [path-on-your-local-system]/vagrant`
     1. Kill the Vagrant virtual machine
-    `vagrant destroy`
-    >answer 'y' to the prompt
-    1. [WITH FIRE OPTION] Remove the base virtual machine
+    `vagrant destroy` - *answer 'y' when prompted*
+    1. *OPTIONAL WITH FIRE* Remove the base virtual machine
     `vagrant box remove --all camper`
     1. Follow the [Initial Vagrant Setup](Initial-Vagrant-Setup) instructions again
