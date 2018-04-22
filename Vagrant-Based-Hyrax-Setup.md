@@ -86,27 +86,3 @@ This guide walks you through the steps to set up a template generated instance o
 
 ## Sample Code
 To see the sample application at this stage, go to <https://github.com/RepoCamp/oxford2017/tree/1_initial_app_setup>
-
-## Common Tasks
-* Start the VM if it's not running
-    1. Open a new terminal window
-    1. Change directory to the directory with your Vagrantfile in it
-    1. Type `vagrant up`
-
-* Connect to the VM
-    1. From the directory with your Vagrantfile in it, type 'vagrant ssh`
-
-* Start a rails console
-    1. Make sure you're connected to the VM
-    1. Change directory to the root of your rails application
-    1. Type `rails console` to enter the console (or `rails c` for shorthand)
-    1. Type `exit` when you're done to return to the command line
-
-* Start solr, fedora, and web servers
-    1. You'll generally want to open a separate terminal and connect to 
-       a new ssh session where you can leave the servers running
-    1. Change directory to the root of your rails application
-    1. Type `rails hydra:server` to start Solr, Fedora, and the Web server
-
-* Restart solr if you get an error like "ERROR: Core 'hydra-development' already exists!"
-    1. Enter `rails hydra:server` a second time and the error should clear itself.
