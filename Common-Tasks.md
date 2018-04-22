@@ -25,5 +25,8 @@
     1. Type `cd /vagrant/ohsu2018` to change directory to the root of your rails application
     1. Type `rails hydra:server` to start Solr, Fedora, and the Web server
 
-* Restart solr if you get an error like "ERROR: Core 'hydra-development' already exists!"
-    1. Enter `rails hydra:server` a second time and the error should clear itself.
+* Start Solr if you get an error like "ERROR: Core 'hydra-test' already exists!"
+    1. Clear the test solr instance using `rm -rf tmp/solr-development/server/solr/hydra-test`
+    1. Try `bundle exec rake ci` again and things should work; if not, ask for help.
+
+*
