@@ -1,6 +1,7 @@
 [HOME](Home)
-***
+====
 LESSONS
+----
 1. Rails for Zombies
 1. [Initial Vagrant Setup](Initial-Vagrant-Setup)
 1. [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
@@ -8,8 +9,9 @@ LESSONS
 1. [New Metadata Field](Add-a-metadata-field,-with-feature-and-unit-tests)
 1. [Add Field to Views & Index](Add-Metadata-to-Views,-Presenter,-and-Solr)
 1. [Search and Browse new Field](Add-Metadata-to-search-results-and-facets)
-***
+
 REFERENCE
+----
 1. [Common Tasks](Common-Tasks)
 1. [Daily Standup](Daily-Standup)
 1. [Building from Scratch](Building-from-Scratch)
