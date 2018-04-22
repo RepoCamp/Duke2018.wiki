@@ -25,8 +25,16 @@
     1. Type `cd /vagrant/ohsu2018` to change directory to the root of your rails application
     1. Type `rails hydra:server` to start Solr, Fedora, and the Web server
 
-* Start Solr if you get an error like "ERROR: Core 'hydra-test' already exists!"
+* Fix Solr if you get an error like "ERROR: Core 'hydra-test' already exists!"
     1. Clear the test solr instance using `rm -rf tmp/solr-development/server/solr/hydra-test`
     1. Try `bundle exec rake ci` again and things should work; if not, ask for help.
 
-*
+* Wipe everything out and start over
+    1. On your host system, open a terminal window and switch to your vagrant directory  
+    `cd [path-on-your-local-system]/vagrant`
+    1. Kill the Vagrant virtual machine
+    `vagrant destroy`
+    >answer 'y' to the prompt
+    1. [WITH FIRE OPTION] Remove the base virtual machine
+    `vagrant box remove --all camper`
+    1. Follow the [Initial Vagrant Setup](Initial-Vagrant-Setup) instructions again
