@@ -6,6 +6,8 @@
     * [Add a new metadata field to our form](#add-a-new-metadata-field-to-our-form)
   * [Pair exercise](#pair-exercise)
 ### Write a feature spec for adding a Work
+> NOTE: If you made experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out using:  
+`git checkout lesson_5_start`
 
 1. Add these lines to `spec/features/create_work_spec.rb`, just before the `scenario do` statement:
     ```rails
