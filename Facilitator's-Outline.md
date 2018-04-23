@@ -4,6 +4,8 @@ The first two days of class are focused on guided experiences where participants
 The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll break folks into these teams at the beginning of the day Wednesday.  
 
 ### MONDAY
+* 8:10 Gather in hotel lobby
+* 8:15-ish Leave as a group for class
 * 9am Welcome, Logistics, Introductions
   * Overview of camp - Mark
   * Logistics - Mark, Mike, or Tom (15 minutes)
@@ -13,6 +15,7 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
      * Group photo & Tour
      * Sharing contact info
   * Goals for Monday - Mike or Tom (5 minutes)
+     * Get connected to WiFi
      * Get things up and running, deposit some stuff
      * Get us your GitHub id (hand in a post-it)
      * Get on Samvera Slack - #repo-camp
@@ -52,12 +55,38 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
     * Group run-through
     * Work through as pairs - everyone should have the test suite running by the end of the day
 * 4:20-ish Daily Wrap-up
+  * Go over [Common Tasks](Common-Tasks) to shut down the VM
   * Group thoughts & questions so far
   * Preview of Tuesday
   * Camp announcements etc.
+    * Office hours 8-9am Tuesday Morning
 
 ### TUESDAY
+* 8:00am Office Hours
+* 9:00am Class starts
+  * Group review of Day 1 - one thing you learned (repeats OK) (15 minutes)
+  * Overview of Day 2 (10 minutes)
+  * Review [Common Tasks](Common-Tasks)
+* 9:20-ish 
+  * Feature Spec for Adding a work
+    * Switch pairs from day one
+    * Get a volunteer typist, do exercise as a group (10 minutes)
+    * Do exercise in pairs (10 minutes)
+    * Group discussion (15 minutes)
+* 10:00-ish
 
+### WEDNESDAY
+* Team Development Backlog
+  * Change the banner image or logo
+  * Change the application name
+  * Add git-sha footer https://curationexperts.github.io/playbook/every_project/git_sha.html
+  * Configure background jobs using sidekiq
+  * Add another metadata field
+  * Add date slider
+  * Add LDAP authentication (big - follow recipe)
+  * Add a badge presenter for items deposited in the last x days/hours 
+  * Add a controlled vocab for 
+  * Add cloud upload (browse everything)
 
 
 
