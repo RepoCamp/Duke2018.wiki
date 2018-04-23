@@ -9,7 +9,7 @@
 
 1. Add these lines to `spec/features/create_work_spec.rb`, just before the `scenario do` statement:
     ```rails
-      scenario 'Submit a new work with metadata'
+      scenario 'Submit a new work with metadata' do
         visit '/concern/works/new'
         fill_in 'Title', with: 'Journey to Skull Island'
         fill_in 'Creator', with: 'Quest, Jane'
