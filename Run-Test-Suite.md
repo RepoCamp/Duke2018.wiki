@@ -21,12 +21,14 @@ The Samvera community tends to use [RSpec](http://rspec.info/) for testing rails
         gem 'shoulda-matchers'
       end
     ```
-1. Run `bundle install` to make sure those gems are installed.  It's good practice to run this anytime you make changes to your `Gemfile`.
+1. Run bundler to make sure those gems are installed.  It's good practice to run this anytime you make changes to your `Gemfile`:  
+`bundle install`
 1. Add [this `rails_helper.rb` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/spec/rails_helper.rb) to the `spec` folder
 1. Add [this `spec_helper.rb` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/spec/spec_helper.rb) to the `spec` folder
 1. Add [this `ci.rake` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/lib/tasks/ci.rake) to the `lib/tasks` folder
 
-**Note:** You can see everything we just changed, compared to our base application, [here](https://github.com/RepoCamp/ohsu2018/compare/walkthrough...ci_setup). You can check out a version of our test application with a working test suite using `git checkout ci_setup`.
+**Note:** You can see everything we just changed, compared to our base application, [here](https://github.com/RepoCamp/ohsu2018/compare/walkthrough...ci_setup). You can check out a version of our test application with a working test suite using  
+ `git checkout ci_setup`.
 
 ## Run the test suite
 ### Option One: start servers as needed
