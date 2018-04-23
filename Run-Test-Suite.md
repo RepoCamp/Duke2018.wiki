@@ -23,9 +23,40 @@ The Samvera community tends to use [RSpec](http://rspec.info/) for testing rails
     ```
 1. Run bundler to make sure those gems are installed.  It's good practice to run this anytime you make changes to your `Gemfile`:  
 `bundle install`
-1. Add [this `rails_helper.rb` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/spec/rails_helper.rb) to the `spec` folder
-1. Add [this `spec_helper.rb` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/spec/spec_helper.rb) to the `spec` folder
-1. Add [this `ci.rake` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/lib/tasks/ci.rake) to the `lib/tasks` folder
+1. Prepare your `spec/rails_helper.rb` file (after this step the file should look like [this `rails_helper.rb` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/spec/rails_helper.rb)).
+    1. Uncomment requires for `spec/support` at L23; `Dir[Rails.root.join('spec/support/**/*.rb')].each { |f| require f }`
+    1. Setup [RSpec](https://relishapp.com/rspec) and [Capybara](http://teamcapybara.github.io/capybara/). Below `# Add additional requires below this line. Rails is not loaded until this point!` (L9) add:
+       ```ruby
+       require 'rspec/matchers'
+       require 'capybara/rspec'
+       require 'capybara/rails'
+       ```
+    1. Setup database cleanup for Fedora/Solr and the relational database:
+        1. Add `Database::Cleaner` and `ActiveFedora::Cleaner` at L11:
+        ```ruby
+        require 'active_fedora/cleaner'
+        require 'database_cleaner'
+        ```
+        1. Setup cleaning as before/after example hooks; at the end of the `RSpec.configure` block (before the `end` at about L62) add:
+        ```ruby
+        config.before :suite do
+          ActiveFedora::Cleaner.clean!
+        end
+
+        config.before :each do
+          DatabaseCleaner.strategy = :truncation
+          DatabaseCleaner.start
+        end
+
+        config.after do
+          DatabaseCleaner.clean
+        end
+        ```
+1. Prepare your Prepare your `spec/spec_helper.rb` (after this step the file should look like [this `spec_helper.rb` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/spec/spec_helper.rb)).
+    1. Remove the `=begin` and `=end` for the comment block at L49 and L95.
+    1. Re-comment L60 `# config.example_status_persistence_file_path = "spec/examples.txt"` and `# config.disable_monkey_patching!`
+1. Add a `rake ci` task.
+    1. Copy [this `ci.rake` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/lib/tasks/ci.rake) to the `lib/tasks` folder.
 
 **Note:** You can see everything we just changed, compared to our base application, [here](https://github.com/RepoCamp/ohsu2018/compare/walkthrough...ci_setup). You can check out a version of our test application with a working test suite using  
  `git checkout ci_setup`.
