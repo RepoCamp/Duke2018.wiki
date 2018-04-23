@@ -23,6 +23,8 @@ If you have changes in your current branch, you'll want to save those before sta
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
 `git checkout lesson_5_start`
 
+## Lesson
+
 ### Write a feature spec for adding a Work
 
 1. Add these lines to `spec/features/create_work_spec.rb`, just before the `scenario do` statement:
