@@ -31,8 +31,7 @@
     ```
     OR
     Run your feature test by itself:
-    1. Start solr test environment: `solr_wrapper --config config/solr_wrapper_test.yml`
-    1. Start fcrepo in test environment: `fcrepo_wrapper --config config/fcrepo_wrapper_test.yml`
+    1. Start the test environment: `rake hydra:test_server`
     1. Run just the test you want to focus on: `rspec spec/features/create_work_spec.rb`
 1. The test should pass. We just wrote a test for the behavior we already observed in our development environment.
 
