@@ -5,9 +5,23 @@
     * [Add a new metadata field to our model](#add-a-new-metadata-field-to-our-model)
     * [Add a new metadata field to our form](#add-a-new-metadata-field-to-our-form)
   * [Pair exercise](#pair-exercise)
-### Write a feature spec for adding a Work
-> NOTE: If you made experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out using:  
+
+### (OPTIONAL) Save your current changes
+
+If you have changes in your current branch, you'll want to save those before starting this lesson (which uses a separate branch):
+
+ * `git checkout -b work_in_progress`
+ * `git add .`
+ * `git commit -m 'checkpoint before beginning first metadata lesson'`
+
+### Check out working branch
+
 `git checkout lesson_5_start`
+
+> NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
+`git checkout lesson_5_start`
+
+### Write a feature spec for adding a Work
 
 1. Add these lines to `spec/features/create_work_spec.rb`, just before the `scenario do` statement:
     ```rails
