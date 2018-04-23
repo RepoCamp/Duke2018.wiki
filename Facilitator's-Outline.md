@@ -87,6 +87,16 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
   * Add a badge presenter for items deposited in the last x days/hours 
   * Add a controlled vocab for 
   * Add cloud upload (browse everything)
+  * Set up an Image work type
+    * with pan & zoom viewer
+  * Set up an Audio work type
+  * Set up an ETD work type (see Mahonia, Laevigata, Alexandria models)
+  * Add a simple CSV importer
+  * Enable full text indexing
+  * Add a new facet (browse) field
+  * Customize which fields are searched
+  * Customize notification messages
+  * Configure two-step mediated deposit
 
 
 
