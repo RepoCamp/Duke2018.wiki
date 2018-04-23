@@ -54,6 +54,13 @@ The Samvera community tends to use [RSpec](http://rspec.info/) for testing rails
           DatabaseCleaner.clean
         end
         ```
+     1. Setup user login in the test suite:
+         1. At the end of the `RSpec.configure` block add:
+         ```ruby
+         config.include Devise::Test::ControllerHelpers, type: :controller
+         config.include Warden::Test::Helpers, type: :feature
+         config.after(:each, type: :feature) { Warden.test_reset! }
+         ```
 1. Prepare your `spec/spec_helper.rb` (after this step the file should look like [this `spec_helper.rb` file](https://github.com/RepoCamp/ohsu2018/blob/ci_setup/spec/spec_helper.rb)).
     1. Remove the `=begin` and `=end` for the comment block at L49 and L95.
     1. Re-comment L60 `# config.example_status_persistence_file_path = "spec/examples.txt"` and `# config.disable_monkey_patching!`
