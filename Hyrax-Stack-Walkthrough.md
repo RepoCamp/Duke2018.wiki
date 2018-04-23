@@ -1,4 +1,4 @@
-This guide assumes you are staring with a template-generated instance of Hyrax.
+This guide assumes you are starting with a template-generated instance of Hyrax.
 
 ## Goals:
 
