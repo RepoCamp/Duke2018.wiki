@@ -10,7 +10,7 @@ This guide assumes you are staring with a template-generated instance of Hyrax.
 
 ## Lesson Setup
 
-* If you're running in a VM, change to the `/vagrant` directory
+* If you're running in a VM, change to the `/vagrant` directory  
   `cd /vagrant`
 * Clone this repository and check out the lesson:  
   `git clone -b walkthrough https://github.com/RepoCamp/ohsu2018.git && cd ohsu2018`
