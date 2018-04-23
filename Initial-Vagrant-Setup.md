@@ -8,7 +8,7 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
 
 ### Prerequisites
 
-* At least 4MB of available RAM in your host system
+* At least 4GB of available RAM in your host system
 * A Recent version of [VirtualBox](https://www.virtualbox.org/wiki/Downloads) Installed
 * A Recent version of [Vagrant](https://www.vagrantup.com/downloads.html) Installed
 
