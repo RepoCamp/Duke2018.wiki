@@ -17,27 +17,27 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
   *(use the installers on the thumbdrive to save WIFI bandwidth)*
 * Copy the **/tutorial** folder from the thumbdrive to your laptop
 * Open a terminal window and change to the **tutorial/vagrant** directory
-* Start the VM by typing
+* Start the VM by typing  
 `vagrant up`
 
 ## *[ALTERNATE]* Set up the VM from the web
 * Install Vagrant & VirtualBox if you haven’t already
-* Open a terminal window and create a directory named *vagrant*
+* Open a terminal window and create a directory named *vagrant*  
 `mkdir vagrant`
-* Change your working directory to the new directory
+* Change your working directory to the new directory  
 `cd vagrant`
-* Get a copy of the Vagrantfile configured specifically for the tutorials
+* Get a copy of the Vagrantfile configured specifically for the tutorials  
 `wget http://camp.curationexperts.com/Vagrantfile`
-* Start the VM by typing
+* Start the VM by typing  
 `vagrant up`
 
 ## Connect to the VM
-* Verify that you have the correct version of the VM running
+* Verify that you have the correct version of the VM running  
 `vagrant box list`
   >This should show **camper (virtualbox, 6.1)**.  If you don't see this version listed, try
   >`vagrant destroy && vagrant box remove camper --all`,
   >then run `vagrant up` again.
-* Connect to the VM by typing
+* Connect to the VM by typing  
 `vagrant ssh`
   >Ask for help if you don’t end up with a prompt like
   >**vagrant@camper:~$**  ← when you see this, you’re ready for the tutorial exercises.
@@ -52,7 +52,7 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
 
 ## Add your git identity in the VM
 * From the **vagrant@camper:~$** prompt in your VM, set your git identity
-  * Add your git display name
+  * Add your git display name  
   `git config --global user.name "Camper, Happy"`
-  * Add the e-mail associated with your GitHub account
+  * Add the e-mail associated with your GitHub account  
   `git config --global user.email "snacks@curationexperts.com"`
