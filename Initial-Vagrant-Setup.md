@@ -44,7 +44,7 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
 
 ## Check the installed versions
 * From the **vagrant@camper:~$** prompt in your VM, check the installed versions by typing each of the following commands:
-  * Ruby: `ruby --version` --> 2.3.4p301
+  * Ruby: `ruby --version` --> 2.4.2p198
   * Rails: `rails --version` --> 5.1.6
   * RVM: `rvm --version` --> 1.29.3
 
