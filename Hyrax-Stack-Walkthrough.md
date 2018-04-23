@@ -12,13 +12,13 @@ This guide assumes you are staring with a template-generated instance of Hyrax.
 
 * If you're running in a VM, change to the `/vagrant` directory
   `cd /vagrant`
-* Clone this repository and check out the lesson:
+* Clone this repository and check out the lesson:  
   `git clone -b walkthrough https://github.com/RepoCamp/ohsu2018.git && cd ohsu2018`
-* Update dependencies:
+* Update dependencies:  
   `bundle install`
-* Run migrations:
+* Run migrations:  
   `rails db:migrate`
-* Start the development environment servers:
+* Start the development environment servers:  
   `rails hydra:server`
   >This launches development instances of Solr, Fedora, and your web application server. You'll leave the servers running in this terminal window for the rest of this lesson. You can check back here to see output from the Rails server.
 * Open a new terminal window, login to the VM, and change to the `ohsu2018` directory  
