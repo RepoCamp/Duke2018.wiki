@@ -6,6 +6,8 @@
     * [Add a new metadata field to our form](#add-a-new-metadata-field-to-our-form)
   * [Pair exercise](#pair-exercise)
 
+## Setup
+
 ### (OPTIONAL) Save your current changes
 
 If you have changes in your current branch, you'll want to save those before starting this lesson (which uses a separate branch):
