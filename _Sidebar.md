@@ -12,6 +12,7 @@ LESSONS
 
 REFERENCE
 ----
+1. [Preparation & Logistics ](Preparation-and-Logistics)
 1. [Common Tasks](Common-Tasks)
 1. [Daily Standup](Daily-Standup)
 1. [Building from Scratch](Building-from-Scratch)
