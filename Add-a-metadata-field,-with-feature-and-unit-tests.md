@@ -29,7 +29,7 @@
       end
 
     ```
-2. Make a directory called `spec/fixtures` and add the [fake_text1.pdf](https://github.com/RepoCamp/oxford2017/tree/add_metadata_field/spec/fixtures) file to it.
+2. Make a directory called `spec/fixtures` and add the [fake_text1.pdf](https://github.com/RepoCamp/ohsu2018/raw/new_metadata_1/spec/fixtures/fake_text1.pdf) file to it.
 3. Run your test suite again, and it should pass this time:
     ```bash
     rails ci
@@ -41,7 +41,7 @@
 1. The test should pass. We just wrote a test for the behavior we already observed in our development environment.
 
 
-**Note:** you can see [the outcome of this section on github](https://github.com/RepoCamp/oxford2017/commit/a8aeac8d33e4c7ff866f1911d1c105fd99a8da7b).
+**Note:** you can see [the outcome of this section on github](https://github.com/RepoCamp/ohsu2018/commit/604b2b06c2a76214a5fc3519af08b465958f04b0).
 
 **For discussion:**
 
