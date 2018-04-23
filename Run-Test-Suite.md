@@ -31,15 +31,16 @@ The Samvera community tends to use [RSpec](http://rspec.info/) for testing rails
 ## Run the test suite
 ### Option One: start servers as needed
 *This is useful with continuous integration (CI) services like [TravisCI](https://travis-ci.org)*
-1. Run `rails ci`. You should see a passing test suite.
+1. Run the CI task. You should see a passing test suite:   
+`rails ci`
 
 ### Option Two: keep test servers running in the background
 *This is useful if you want to run single tests, or run tests often and don't want the overhead of starting Solr and Fedora each time*
-1. In a new terminal session, start the test servers and keep them running:
+1. In a new terminal session, start the test servers and keep them running:  
 `rails hydra:test_server`
-1. In your main terminal session, run your test suite
+1. In your main terminal session, run your test suite  
 `rails spec`
-1. You can run a single test like this
+1. You can run a single test like this  
 `rails spec SPEC=./spec/models/work_spec.rb:6`
 
 ## For discussion
