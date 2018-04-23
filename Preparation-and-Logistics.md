@@ -9,6 +9,7 @@
 
 ## Connect
   * Samvera Slack #repo-camp channel: https://samvera.slack.com/messages/repo-camp
+  * Request an invite: http://slack.samvera.org
 
 ## Supplies
 Please bring the following items with you to the classroom
