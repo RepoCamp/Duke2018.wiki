@@ -1,6 +1,7 @@
 ## Location
 * ROOM: [OHSU Biomedical Information Communication Center (BICC) Library](https://goo.gl/maps/YqqfY64kFjS2) in room 429 (4th floor).   
 * CAMPUS MAP: [basic](https://www.ohsu.edu/xd/about/visiting/upload/HCM_3072719_OHSU_ext_map_BW_8-5x11_2017_.pdf) and [interactive](http://www.ohsu.edu/map/?id=439&mrkIid=32185)  
+* DINING OPTIONS: [Upper Campus](http://www.ohsu.edu/xd/about/services/food-and-nutrition/where-to-eat/upload/wayfinding-22-14-1map-noCatering.pdf)
 * WIFI SSID: Will be provided in-class 
 
 ## Schedule
