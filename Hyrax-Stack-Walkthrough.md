@@ -21,10 +21,10 @@ This guide assumes you are staring with a template-generated instance of Hyrax.
 * Start the development environment servers:
   `rails hydra:server`
   >This launches development instances of Solr, Fedora, and your web application server. You'll leave the servers running in this terminal window for the rest of this lesson. You can check back here to see output from the Rails server.
-* Open a new terminal window, login to the VM, and change to the `ohsu2018` directory
-  `# in a new terminal window`
-  `vagrant ssh`
-  `cd /vagrant/ohsu2018`
+* Open a new terminal window, login to the VM, and change to the `ohsu2018` directory  
+  `# in a new terminal window`  
+  `vagrant ssh`  
+  `cd /vagrant/ohsu2018`  
 * Create the default Admin Set (an administrative collection -- every work instance deposited must belong to one and only one Admin Set):
   `rails hyrax:default_admin_set:create`
 
