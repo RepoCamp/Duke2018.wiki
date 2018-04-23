@@ -35,7 +35,7 @@ If you have changes in your current branch -- you can check on this via `git sta
         fill_in 'Creator', with: 'Quest, Jane'
         fill_in 'Keyword', with: 'Adventure'
         select('In Copyright', from: 'Rights statement')
-        choose('open')
+        choose('work_visibility_open')
         check('agreement')
         click_link "Files" # switch tab
         within('span#addfiles') do
