@@ -10,7 +10,7 @@
 
 ### (OPTIONAL) Save your current changes
 
-If you have changes in your current branch, you'll want to save those before starting this lesson (which uses a separate branch):
+If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):
 
  * `git checkout -b work_in_progress`
  * `git add .`
