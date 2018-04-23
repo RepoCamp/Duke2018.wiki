@@ -11,6 +11,8 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
 * At least 4GB of available RAM in your host system
 * A Recent version of [VirtualBox](https://www.virtualbox.org/wiki/Downloads) Installed
 * A Recent version of [Vagrant](https://www.vagrantup.com/downloads.html) Installed
+* **Windows Users only** - we recommend you install GitHub Desktop app which provides a number of useful tools
+
 
 ## Set up the VM from a thumb-drive
 * Install Vagrant & VirtualBox if you haven’t already
