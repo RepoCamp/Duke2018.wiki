@@ -7,22 +7,25 @@
   * [Pair exercise](#pair-exercise)
 ### Write a feature spec for adding a Work
 
-1. Add these lines to `spec/features/create_work_spec.rb`, after the last `expect` statement:
+1. Add these lines to `spec/features/create_work_spec.rb`, just before the `scenario do` statement:
     ```rails
-      visit '/concern/works/new'
-      fill_in 'Title', with: 'Journey to Skull Island'
-      fill_in 'Creator', with: 'Quest, Jane'
-      fill_in 'Keyword', with: 'Adventure'
-      select('In Copyright', from: 'Rights statement')
-      choose('open')
-      check('agreement')
-      click_on('Files')
-      attach_file('files[]', "#{fixture_path}/fake_text1.pdf")
-      click_on('Save')
-      expect(page).to have_content 'Your files are being processed'
-      expect(page).to have_content 'Journey to Skull Island'
-      expect(page).to have_content 'Quest, Jane'
-      expect(page).to have_content 'Adventure'
+      scenario 'Submit a new work with metadata'
+        visit '/concern/works/new'
+        fill_in 'Title', with: 'Journey to Skull Island'
+        fill_in 'Creator', with: 'Quest, Jane'
+        fill_in 'Keyword', with: 'Adventure'
+        select('In Copyright', from: 'Rights statement')
+        choose('open')
+        check('agreement')
+        click_on('Files')
+        attach_file('files[]', "#{fixture_path}/fake_text1.pdf")
+        click_on('Save')
+        expect(page).to have_content 'Your files are being processed'
+        expect(page).to have_content 'Journey to Skull Island'
+        expect(page).to have_content 'Quest, Jane'
+        expect(page).to have_content 'Adventure'
+      end
+
     ```
 2. Make a directory called `spec/fixtures` and add the [fake_text1.pdf](https://github.com/RepoCamp/oxford2017/tree/add_metadata_field/spec/fixtures) file to it.
 3. Run your test suite again, and it should pass this time:
