@@ -25,7 +25,7 @@ This guide assumes you are staring with a template-generated instance of Hyrax.
   `# in a new terminal window`  
   `vagrant ssh`  
   `cd /vagrant/ohsu2018`  
-* Create the default Admin Set (an administrative collection -- every work instance deposited must belong to one and only one Admin Set):
+* Create the default Admin Set (an administrative collection -- every work instance deposited must belong to one and only one Admin Set):  
   `rails hyrax:default_admin_set:create`
 
 ## Steps
