@@ -173,7 +173,7 @@ At this point, our Work model has the field we want to add but that field isn't 
   1. As before, we will add our test first. Edit `spec/forms/hyrax/work_form_spec.rb` and replace the parts inside the `Rspec.describe` block with:
   ```ruby
     subject { form }
-    let(:work)     { Work.new }
+    let(:work)    { Work.new }
     let(:ability) { Ability.new(nil) }
     let(:request) { nil }
     let(:form)    { described_class.new(work, ability, request) }
