@@ -65,6 +65,7 @@ If you have changes in your current branch -- you can check on this via `git sta
       expect(page).to have_content "Your files are being processed by Hyrax in the background."
     end
     ```
+1. This feature test interacts with the browser. Try to do these things in the browser. Will this test pass?
 1. Run your test suite:
     ```bash
     rails ci
@@ -73,13 +74,6 @@ If you have changes in your current branch -- you can check on this via `git sta
     Run your feature test by itself:
     1. Start the test environment: `rake hydra:test_server`
     1. Run just the test you want to focus on: `rspec spec/features/create_work_spec.rb`
-1. The test should pass. We just ran a test for the behavior we already observed in the browser.
-
-**For discussion:**
-
-* Let's read through the feature spec together. What is it doing?
-* Compare this with entering the same information manually into our local development environment.
-* What is a fixture object?
 
 ### Add a metadata field
 
@@ -200,6 +194,12 @@ Now our Work model has the field we want to add, but that field isn't being show
 
 **Note:**
 You can see [all the changes made during this exercise on the github repo](https://github.com/RepoCamp/oxford2017/commit/5e9fb2bac63b7f8db47596770824374cb718f53d).
+
+**For discussion:**
+
+* Let's read through the feature spec together. What is it doing?
+* Compare this with entering the same information manually into our local development environment.
+* What is a fixture object?
 
 ### Pair exercise
 
