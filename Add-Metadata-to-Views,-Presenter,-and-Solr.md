@@ -189,7 +189,7 @@ In order to use our custom presenter, our Work class has to know about it. Norma
 
 
 **Note:**
-You can see [all the changes made during this exercise on the github repo](https://github.com/RepoCamp/oxford2017/commit/0e2b564e904f789a8dfd95b1de7d22a32a9468e1).
+You can see [all the changes made during this exercise on the github repo](https://github.com/RepoCamp/ohsu2018/commit/f4948dced4177ded67f4d9f8eb7131f14f60b58c).
 
 ### Pair exercise
 
