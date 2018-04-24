@@ -4,7 +4,25 @@
     1. Type `vagrant up`
 
 * Connect to the VM
-    1. Type `vagrant ssh` from the directory with `Vagrantfile` in it
+    1. From the directory with `Vagrantfile` in it, type  
+       `vagrant ssh`
+    1. For the tutorials here, you'll always want to run from the same directory.
+       Change your working directory:   
+       `cd /vagrant/ohsu2018`
+
+* Start Solr, Fedora, and web servers **hydra:server**
+    1. Open a separate terminal and connect to a new ssh session where 
+    you can leave the servers running (see the steps above)
+    1. Type `cd /vagrant/ohsu2018` to change directory to the root of your Rails application
+    1. Type `rails hydra:server` to start Solr, Fedora, and the Web server
+
+* Start Solr, Fedora servers for you test environment *hydra:test_server*
+    1. Open a separate terminal and connect to a new ssh session where 
+    you can leave the servers running (see the steps above)
+    1. Type `cd /vagrant/ohsu2018` to change directory to the root of your Rails application
+    1. Type `rails hydra:test_server` to start Solr, Fedora, and the Web server
+    >*ALTERNATE* Instead of leaving 
+
 
 * Editing files
     1. This tutorial assumes that you run the examples within your virtual machine from the `/vagrant/ohsu2018` directory
@@ -18,12 +36,6 @@
     1. Type `cd /vagrant/ohsu2018` to change directory to the root of your Rails application
     1. Type `rails console` to enter the console (or `rails c` for shorthand)
     1. Type `exit` when you're done to return to the command line
-
-* Start Solr, Fedora, and web servers
-    1. You'll generally want to open a separate terminal and connect to
-       a new ssh session where you can leave the servers running
-    1. Type `cd /vagrant/ohsu2018` to change directory to the root of your Rails application
-    1. Type `rails hydra:server` to start Solr, Fedora, and the Web server
 
 * Fix Solr if you get an error like `ERROR: Core 'hydra-test' already exists!`
     1. Clear the test solr instance using `rm -rf tmp/solr-development/server/solr/hydra-test`
