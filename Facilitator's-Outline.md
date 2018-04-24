@@ -77,6 +77,11 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
     * Group discussion (15 minutes)
 * 10:15am -- 10:30am
     * Break
+* 10:30am -- ???
+    * Show Views, Presenters, Indexers
+       * View specs
+* 12:?? -- ??
+    * Lunch
 
 ### WEDNESDAY
 * Team Development Backlog
