@@ -1,11 +1,17 @@
+* Stop the VM if it's running
+    1. Find the terminal window where you started vagrant
+    1. Exit the VM if needed (i.e. if you have a `*vagrant@camper` prompt: `exit`
+    1. Type   
+       `vagrant halt`
+
 * Start the VM if it's not running
-    1. Open a new terminal window
+    1. Open a new terminal window on your host system
     1. Change directory to the directory with `Vagrantfile` in it
     1. Type   
        `vagrant up`
 
 * Connect to the VM
-    1. From the directory with `Vagrantfile` in it, type  
+    1. From the directory with `Vagrantfile` in it on your host system, type  
        `vagrant ssh`
     1. For the tutorials here, you'll always want to run from the same directory.
        Change your working directory:   
@@ -26,7 +32,6 @@
        You can start your servers each time using `rails ci` and Solr and Fedora will start
        before running the tests and then shut down automatically after the test suite has run
 
-
 * Editing files
     1. This tutorial assumes that you run the examples within your virtual machine from the `/vagrant/ohsu2018` directory
     1. The entire `/vagrant` directory in your virtual machine (guest) is shared to your laptop (host),
@@ -42,6 +47,7 @@
 
 * Fix Solr if you get an error like `ERROR: Core 'hydra-test' already exists!`
     1. Clear the test solr instance using `rm -rf tmp/solr-test/server/solr/hydra-test`
+    1. *ALTERNATE* Try `solr_wrapper --config config/solr_wrapper_test.yml clean`
     1. Try `rails ci` again and things should work; if not, *ask for help*!
 
 * Wipe out everything and start over
