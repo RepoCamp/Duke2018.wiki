@@ -34,7 +34,7 @@ In part one of this tutorial, we added functionality for new fields when creatin
     end
 
     scenario "Show a public Work" do
-      visit("/concern/etds/#{work.id}")
+      visit("/concern/works/#{work.id}")
 
       expect(page).to have_content work.title.first
       expect(page).to have_content work.creator.first
