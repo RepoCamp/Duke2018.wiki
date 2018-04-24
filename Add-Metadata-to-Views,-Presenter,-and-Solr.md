@@ -54,10 +54,9 @@ In part one of this tutorial, we added functionality for new fields when creatin
   to add it in three places:
       1. As a let statement, where you define the value:
          `let(:year) { ['2010'] }`
-      1. In the Work.new block
-      1. In the expectations
-         See this [diff on github](https://github.com/RepoCamp/oxford2017/commit/9137015206b678cfcb1b2909d79f0ebf0751fada) for what it should look like when you're done.
-  2. Run your test suite again (`rails ci` or `rspec spec` if you have left your test solr and fedora running). It should fail with the
+      1. In the Work.new block: `year: year`
+      1. In the expectations: `expect(page).to have_content work.year.first`
+  2. Run your test suite again (`rspec spec`). It should fail with the
   message `Failure/Error: expect(page).to have_content work.year.first`.
 
 This tells us that our test setup ran successfully (a Work was created with a year
