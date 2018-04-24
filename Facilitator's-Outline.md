@@ -67,24 +67,34 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
   * Group review of Day 1 - one thing you learned (repeats OK) (15 minutes)
   * Overview of Day 2 (10 minutes)
   * Review [Common Tasks](Common-Tasks)
-* 9:20am -- 10:15am
+* 9:20am -- ???
   * Feature Spec for Adding a work
     * Switch pairs from day one; Get a volunteer driver.
     * Feature spec breakdown exercise as a group (10 minutes)
-    * Why test-first? Failing feature spec. (5 minutes) (switch typists)
+    * Failing feature spec. Why test-first? (10 minutes)
     * Add field to model and form---re-enforce test-first at unit level and add new property. (5-8 minutes)
     * Do exercise in pairs (15 minutes)
     * Group discussion (15 minutes)
-* 10:15am -- 10:30am
-    * Break
-* 10:30am -- ???
-    * Show Views, Presenters, Indexers
-       * View specs
+* Break
+* ???? -- 11:30am
+    * Lesson 6. pt 1
 * 11:30 -- 1:00
     * Lunch
 * 1:00 -- 2:15
     * Tour
-* 
+* 2:15 -- 2:20
+    * Housekeeping
+* 2:20 -- ???
+    * Lesson 6, pt 2.
+* Break
+* ??? -- 4:00
+    * Lesson 7
+* 4:00 -- 4:20
+    * 12 minutes group model exercise
+    * 2*4 Report back
+* 4:20 -- End
+    * Wrap-up
+    * Team dev tomorrow.
 
 ### WEDNESDAY
 * Team Development Backlog
