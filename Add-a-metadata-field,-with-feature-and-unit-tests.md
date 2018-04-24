@@ -96,7 +96,7 @@ but also the linked data predicate we should use. In this example, we're going t
   ```
   2. Run your test suite again. It will fail with the error:
   ```sh
-  $ rails ci
+  $ rails ci # or rails spec
 
   Failure/Error: fill_in 'Year', with: '2005'
 
@@ -144,7 +144,7 @@ Whether the Work model has a year field.
       end
     end
   ```
-  2. Run your test suite again. Now you have two failing tests! Our unit test is
+  2. Run your test suite again. Now you have three failing tests! Our unit tests are
   failing with an error something like `method_missing: undefined method 'year'`
   3. Edit `app/models/work.rb` and add this line at the bottom of the class block, but *before* the line that says `  include ::Hyrax::BasicMetadata`:
   ```ruby
@@ -152,12 +152,6 @@ Whether the Work model has a year field.
 
   ```
   4. Run your test suite again. Now your unit test should pass. However, your feature test is still failing.
-
-**For discussion:**
-
-* Why do we have feature tests and unit tests?
-* What is Capybara?
-* Why is the year String in brackets?
 
 #### Add a new metadata field to our form
 
@@ -204,6 +198,12 @@ You can see [all the changes made during this exercise on the github repo](https
   * What makes a good ticket?
   * How do metadata decisions get made?
   * How do you track them? See, *e.g.*, this [spreadsheet from the Metadata Interest Working Group](https://docs.google.com/spreadsheets/d/13Y8iEqT2daThb6qqeKSsmZFKbPeDHhWGxXzfJWUAFSQ/edit#gid=854977831)
+
+**For discussion:**
+
+* Why do we have feature tests and unit tests?
+* What is Capybara?
+* Why is the year String in brackets?
 
 ### Pair exercise
 
