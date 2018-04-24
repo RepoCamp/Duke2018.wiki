@@ -25,12 +25,14 @@ In part one of this tutorial, we added functionality for new fields when creatin
     let(:creator)    { ['Quest, Jane'] }
     let(:keyword)    { ['Pirates', 'Adventure'] }
     let(:visibility) { Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC }
+    let(:user)       { 'test@example.com' } 
 
     let :work do
       Work.create(title:      title,
                   creator:    creator,
                   keyword:    keyword,
-                  visibility: visibility)
+                  visibility: visibility,
+                  depositor:  user)
     end
 
     scenario "Show a public Work" do
