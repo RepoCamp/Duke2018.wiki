@@ -67,13 +67,16 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
   * Group review of Day 1 - one thing you learned (repeats OK) (15 minutes)
   * Overview of Day 2 (10 minutes)
   * Review [Common Tasks](Common-Tasks)
-* 9:20-ish 
+* 9:20am -- 10:15am
   * Feature Spec for Adding a work
-    * Switch pairs from day one
-    * Get a volunteer typist, do exercise as a group (10 minutes)
-    * Do exercise in pairs (10 minutes)
+    * Switch pairs from day one; Get a volunteer driver.
+    * Feature spec breakdown exercise as a group (10 minutes)
+    * Why test-first? Failing feature spec. (5 minutes) (switch typists)
+    * Add field to model and form---re-enforce test-first at unit level and add new property. (5-8 minutes)
+    * Do exercise in pairs (15 minutes)
     * Group discussion (15 minutes)
-* 10:00-ish
+* 10:15am -- 10:30am
+    * Break
 
 ### WEDNESDAY
 * Team Development Backlog
