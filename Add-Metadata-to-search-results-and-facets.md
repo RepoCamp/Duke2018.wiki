@@ -105,7 +105,7 @@ This time, we're not just going to look for whether our `year` field shows up in
   ```
   3. Run your test suite again and it should pass.
 
-**Note:** You can see [the changes we made in this section on github](https://github.com/RepoCamp/oxford2017/commit/c3559d2420d0653d721e39f5e832eac340558363).
+**Note:** You can see [the changes we made in this section on github](https://github.com/RepoCamp/ohsu2018/commit/48ba408ff5e7669fd5c213b72617ab2667d266ee).
 
 ### Pair exercise
 
