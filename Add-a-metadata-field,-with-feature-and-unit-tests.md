@@ -153,9 +153,22 @@ Whether the Work model has a year field.
   ```
   4. Run your test suite again. Now your unit test should pass. However, your feature test is still failing.
 
+### Pair exercise
+
+We added one metadata field here: year. As a pair, start from `Setup` and get your unit tests passing for this field.
+
+Then: choose either extent or references and add a second metadata field. Or, define your own metadata field (pick something where the value can be a simple string).
+
+**For discussion:**
+
+* Compare this with entering the same information manually into our local development environment.
+* What is a fixture?
+* Why do we have feature tests and unit tests?
+* What is Capybara?
+
 #### Add a new metadata field to our form
 
-Now our Work model has the field we want to add, but that field isn't being shown on our new Work form.
+At this point, our Work model has the field we want to add but that field isn't being shown on our new Work form.
 
   1. As before, we will add our test first. Edit `spec/forms/hyrax/work_form_spec.rb` and replace the parts inside the `Rspec.describe` block with:
   ```ruby
@@ -179,32 +192,19 @@ Now our Work model has the field we want to add, but that field isn't being show
   ```
   4. Run your test suite again (`rails ci`) and all your tests, including your feature test, should now pass.
 
-**For discussion:**
-
-  * How are the model test and the form test different? How are they the same?
-
 **Note:**
 You can see [all the changes made during this exercise on the github repo](https://github.com/RepoCamp/oxford2017/commit/5e9fb2bac63b7f8db47596770824374cb718f53d).
 
-**For discussion:**
+### Pair exercise (time allowing)
 
-* Let's read through the feature spec together. What is it doing?
-* Compare this with entering the same information manually into our local development environment.
-* What is a fixture object?
+Add your additional metadata field to the form. Be sure to include feature and unit tests.
 
 **For discussion:**
 
-  * This is a realistic use case. Let's look at [a related ticket in our issue tracker](https://waffle.io/curationexperts/laevigata/cards/58e4329a3fb2ef00880e5997).
+  * How are the model test and the form test different? How are they the same?
+  * This lesson represents a realistic use case. Let's look at [a related ticket in our issue tracker](https://waffle.io/curationexperts/laevigata/cards/58e4329a3fb2ef00880e5997).
   * What makes a good ticket?
   * How do metadata decisions get made?
   * How do you track them? See, *e.g.*, this [spreadsheet from the Metadata Interest Working Group](https://docs.google.com/spreadsheets/d/13Y8iEqT2daThb6qqeKSsmZFKbPeDHhWGxXzfJWUAFSQ/edit#gid=854977831)
 
-**For discussion:**
 
-* Why do we have feature tests and unit tests?
-* What is Capybara?
-* Why is the year String in brackets?
-
-### Pair exercise
-
-We added one metadata field here: year. Choose either extent or references and add a second metadata field. Or, define your own metadata field, as long as you pick something that can be a simple string.
