@@ -25,32 +25,47 @@ If you have changes in your current branch -- you can check on this via `git sta
 
 ## Lesson
 
-### Write a feature spec for adding a Work
+### Analyze a feature spec for adding a Work
 
-1. Add these lines to `spec/features/create_work_spec.rb`, just before the `scenario do` statement:
+1. Observe the following test scenario in `spec/features/create_work_spec.rb`:
     ```rails
-      scenario 'Submit a new work with metadata' do
-        visit '/concern/works/new'
-        fill_in 'Title', with: 'Journey to Skull Island'
-        fill_in 'Creator', with: 'Quest, Jane'
-        fill_in 'Keyword', with: 'Adventure'
-        select('In Copyright', from: 'Rights statement')
-        choose('work_visibility_open')
-        check('agreement')
-        click_link "Files" # switch tab
-        within('span#addfiles') do
-          attach_file('files[]', "#{fixture_path}/fake_text1.pdf", visible: false)
-        end
-        click_on('Save')
-        expect(page).to have_content 'Your files are being processed'
-        expect(page).to have_content 'Journey to Skull Island'
-        expect(page).to have_content 'Quest, Jane'
-        expect(page).to have_content 'Adventure'
-      end
+   scenario do
+      visit '/dashboard'
+      click_link "Works"
+      click_link "Add new work"
 
+      # If you generate more than one work uncomment these lines
+      # choose "payload_concern", option: "Work"
+      # click_button "Create work"
+
+      expect(page).to have_content "Add New Work"
+      click_link "Files" # switch tab
+      expect(page).to have_content "Add files"
+      expect(page).to have_content "Add folder"
+      within('span#addfiles') do
+        attach_file("files[]", "#{Hyrax::Engine.root}/spec/fixtures/image.jp2", visible: false)
+        attach_file("files[]", "#{Hyrax::Engine.root}/spec/fixtures/jp2_fits.xml", visible: false)
+      end
+      click_link "Descriptions" # switch tab
+      fill_in('Title', with: 'My Test Work')
+      fill_in('Creator', with: 'Doe, Jane')
+      fill_in('Keyword', with: 'testing')
+      select('In Copyright', from: 'Rights statement')
+
+      # With selenium and the chrome driver, focus remains on the
+      # select box. Click outside the box so the next line can't find
+      # its element
+      find('body').click
+      choose('work_visibility_open')
+      expect(page).to have_content('Please note, making something visible to the world (i.e. marking this as Public) may be viewed as publishing which could impact your ability to')
+      check('agreement')
+
+      click_on('Save')
+      expect(page).to have_content('My Test Work')
+      expect(page).to have_content "Your files are being processed by Hyrax in the background."
+    end
     ```
-2. Make a directory called `spec/fixtures` and add the [fake_text1.pdf](https://github.com/RepoCamp/ohsu2018/raw/new_metadata_1/spec/fixtures/fake_text1.pdf) file to it.
-3. Run your test suite again, and it should pass this time:
+1. Run your test suite:
     ```bash
     rails ci
     ```
@@ -58,10 +73,7 @@ If you have changes in your current branch -- you can check on this via `git sta
     Run your feature test by itself:
     1. Start the test environment: `rake hydra:test_server`
     1. Run just the test you want to focus on: `rspec spec/features/create_work_spec.rb`
-1. The test should pass. We just wrote a test for the behavior we already observed in our development environment.
-
-
-**Note:** you can see [the outcome of this section on github](https://github.com/RepoCamp/ohsu2018/commit/604b2b06c2a76214a5fc3519af08b465958f04b0).
+1. The test should pass. We just ran a test for the behavior we already observed in the browser.
 
 **For discussion:**
 
