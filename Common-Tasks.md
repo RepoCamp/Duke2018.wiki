@@ -1,7 +1,8 @@
 * Start the VM if it's not running
     1. Open a new terminal window
     1. Change directory to the directory with `Vagrantfile` in it
-    1. Type `vagrant up`
+    1. Type   
+       `vagrant up`
 
 * Connect to the VM
     1. From the directory with `Vagrantfile` in it, type  
