@@ -17,7 +17,42 @@ One of the requirements of [our ticket](https://waffle.io/curationexperts/laevig
 
 You might be able to guess by now, the first thing we'll do is write a feature spec.
 
-  1. Copy [this `search_work_spec.rb` file from github](https://github.com/RepoCamp/oxford2017/blob/master/spec/features/search_work_spec.rb) to `spec/features`
+  1. Create `spec/features/search_work_spec.rb` 
+  ```ruby
+
+require 'rails_helper'
+
+RSpec.feature 'Search for a work' do
+  let(:title) { ['Journey to Skull Island'] }
+  let(:creator) { ['Quest, Jane'] }
+  let(:keyword) { ['Pirates', 'Adventure'] }
+  let(:visibility) { Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC }
+  let(:year) { ['1492'] }
+  let(:work) do
+    Work.new(title: title,
+             creator: creator,
+             keyword: keyword,
+             visibility: visibility,
+             year: year)
+  end
+
+  context 'general search' do
+    before do
+      work.save
+    end
+    scenario "Search for a work" do
+      visit("/")
+      fill_in "q", with: "Journey"
+      click_button "Go"
+      # Uncomment this to display the HTML capybara is seeing
+      # puts page.body
+      expect(page).to have_content work.title.first
+      expect(page).to have_content work.creator.first
+      expect(page).to have_content work.keyword.first
+    end
+  end
+end
+  ```
   2. Run your test suite. Everything should pass. This feature spec describes the
   search functionality as it currently exists.
   3. Edit `search_work_spec.rb` and add a line to check for your new metadata field,
@@ -32,7 +67,7 @@ You might be able to guess by now, the first thing we'll do is write a feature s
 Because our search behavior is inherited from Blacklight, in order to change what
 fields are being displayed in the search results, we have to update the application's Blacklight config.
 
-  1. Edit app/controllers/catalog_controller.rb and look for the section including add_index_field statements. Add the following:
+  1. Edit `app/controllers/catalog_controller.rb` and look for the section including `add_index_field` statements. Add the following:
   ```ruby
     config.add_index_field solr_name("year", :stored_searchable), label: "Year"
   ```
