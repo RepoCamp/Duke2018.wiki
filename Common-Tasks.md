@@ -22,7 +22,9 @@
     you can leave the servers running (see the steps above)
     1. Type `cd /vagrant/ohsu2018` to change directory to the root of your Rails application
     1. Type `rails hydra:test_server` to start Solr, Fedora, and the Web server
-    >*ALTERNATE* Instead of leaving 
+       >*ALTERNATE* Instead of leaving your test servers running using the command in 3.
+       You can start your servers each time using `rails ci` and Solr and Fedora will start
+       before running the tests and then shut down automatically after the test suite has run
 
 
 * Editing files
