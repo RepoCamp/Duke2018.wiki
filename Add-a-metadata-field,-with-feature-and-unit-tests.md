@@ -89,7 +89,7 @@ but also the linked data predicate we should use. In this example, we're going t
 
 #### Add a new metadata field to our feature spec
 
-  1. Add these lines to `spec/features/create_work_spec.rb`, after the "Rights statement" line:
+  1. Add these lines to `spec/features/create_work_spec.rb`:
   ```ruby
   click_link("Additional fields")
   fill_in "Year", with: "2005"
