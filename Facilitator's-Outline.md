@@ -80,8 +80,11 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
 * 10:30am -- ???
     * Show Views, Presenters, Indexers
        * View specs
-* 12:?? -- ??
+* 11:30 -- 1:00
     * Lunch
+* 1:00 -- 2:15
+    * Tour
+* 
 
 ### WEDNESDAY
 * Team Development Backlog
