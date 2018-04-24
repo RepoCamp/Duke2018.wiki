@@ -84,6 +84,7 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
     * Tour
 * 2:15 -- 2:20
     * Housekeeping
+       * Headcount for group outing Wednesday evening
 * 2:20 -- ???
     * Lesson 6, pt 2.
 * Break
@@ -120,4 +121,4 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
   * Configure two-step mediated deposit
 
 
-
+Wed PM - group dinner
