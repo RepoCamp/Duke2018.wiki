@@ -75,6 +75,10 @@ In order to use our custom presenter, our Work class has to know about it. Norma
     self.show_presenter = Hyrax::WorkPresenter
   ```
 
+### OH NO! This doesn't pass our feature spec!
+
+----
+
 ### Add a field to view partial and solr
 
 #### Add your field to the solr index
