@@ -8,6 +8,22 @@
     * [Index metadata field as facetable](#index-the-metadata-field-as-facetable)
   * [Pair exercise](#pair-exercise)
 
+## Setup
+
+### (OPTIONAL) Save your current changes
+
+If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):
+
+ * `git checkout -b wip_lesson_7_start`
+ * `git add .`
+ * `git commit -m 'checkpoint before beginning third metadata lesson'`
+
+### Check out working branch
+
+`git checkout lesson_7_start`
+
+> NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
+`git checkout lesson_7_start`
 
 ## Add field to search results
 
