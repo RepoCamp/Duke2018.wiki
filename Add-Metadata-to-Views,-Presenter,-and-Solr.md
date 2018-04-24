@@ -100,11 +100,11 @@ As always, we want to write our test first.
     let(:user)       { 'test@example.com' } 
 
     let :work do
-      Work.create(title:      title,
-                  creator:    creator,
-                  keyword:    keyword,
-                  visibility: visibility,
-                  depositor:  user)
+      Work.new(title:      title,
+               creator:    creator,
+               keyword:    keyword,
+               visibility: visibility,
+               depositor:  user)
     end
 
     it { is_expected.to have_attributes(title: title, year: year) }
