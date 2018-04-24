@@ -193,7 +193,7 @@ At this point, our Work model has the field we want to add but that field isn't 
   4. Run your test suite again (`rails ci`) and all your tests, including your feature test, should now pass.
 
 **Note:**
-You can see [all the changes made during this exercise on the github repo](https://github.com/RepoCamp/oxford2017/commit/9cdb42a).
+You can see [all the changes made during this exercise on the github repo](https://github.com/RepoCamp/ohsu2018/commit/9cdb42a).
 
 ### Pair exercise (time allowing)
 
