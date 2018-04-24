@@ -95,9 +95,13 @@ but also the linked data predicate we should use. In this example, we're going t
   fill_in "Year", with: "2005"
   ```
   2. Run your test suite again. It will fail with the error:
-  ```ruby
+  ```sh
+  $ rails ci
+
+  Failure/Error: fill_in 'Year', with: '2005'
+
   Capybara::ElementNotFound
-  Unable to find visible field "Year" that is not disabled
+    Unable to find visible field "Year" that is not disabled
   ```
 
 #### Add a new metadata field to our model
