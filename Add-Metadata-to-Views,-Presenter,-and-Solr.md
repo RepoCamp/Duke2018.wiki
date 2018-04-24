@@ -18,34 +18,34 @@ In part one of this tutorial, we added functionality for new fields when creatin
 
   1. Create a new file at `spec/features/show_work_spec.rb`.
   ```ruby
-require 'rails_helper'
+  require 'rails_helper'
 
-RSpec.feature 'Display an ETD' do
-  let(:title)      { ['Journey to Skull Island'] }
-  let(:creator)    { ['Quest, Jane'] }
-  let(:keyword)    { ['Pirates', 'Adventure'] }
-  let(:visibility) { Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC }
+  RSpec.feature 'Display an ETD' do
+    let(:title)      { ['Journey to Skull Island'] }
+    let(:creator)    { ['Quest, Jane'] }
+    let(:keyword)    { ['Pirates', 'Adventure'] }
+    let(:visibility) { Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC }
 
-  let :etd do
-    Etd.create(title:      title,
-               creator:    creator,
-               keyword:    keyword,
-               visibility: visibility)
-  end
+    let :etd do
+      Etd.create(title:      title,
+                 creator:    creator,
+                 keyword:    keyword,
+                 visibility: visibility)
+    end
 
-  context 'Show ETDs' do
-    scenario "Show a public ETD" do
-      visit("/concern/etds/#{etd.id}")
+    context 'Show ETDs' do
+      scenario "Show a public ETD" do
+        visit("/concern/etds/#{etd.id}")
 
-      expect(page).to have_content etd.title.first
-      expect(page).to have_content etd.creator.first
-      expect(page).to have_content etd.keyword.first
-      expect(page).to have_content etd.keyword.last
+        expect(page).to have_content etd.title.first
+        expect(page).to have_content etd.creator.first
+        expect(page).to have_content etd.keyword.first
+        expect(page).to have_content etd.keyword.last
+      end
     end
   end
-end
-
   ```
+
   2. Run your test suite (`rails ci` or `rspec spec`). Everything should pass.
 
 ### Add the new metadata field to your show feature
