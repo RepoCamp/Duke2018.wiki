@@ -87,13 +87,6 @@ but also the linked data predicate we should use. In this example, we're going t
   * references: http://purl.org/dc/terms/references
   * extent: http://purl.org/dc/terms/extent
 
-**For discussion:**
-
-  * This is a real use case. Let's look at [a related ticket in our issue tracker](https://waffle.io/curationexperts/laevigata/cards/58e4329a3fb2ef00880e5997).
-  * What makes a good ticket?
-  * How do metadata decisions get made?
-  * How do you track them? See, *e.g.*, this [spreadsheet from the Metadata Interest Working Group](https://docs.google.com/spreadsheets/d/13Y8iEqT2daThb6qqeKSsmZFKbPeDHhWGxXzfJWUAFSQ/edit#gid=854977831)
-
 #### Add a new metadata field to our feature spec
 
   1. Add these lines to `spec/features/create_work_spec.rb`, after the "Rights statement" line:
@@ -200,6 +193,13 @@ You can see [all the changes made during this exercise on the github repo](https
 * Let's read through the feature spec together. What is it doing?
 * Compare this with entering the same information manually into our local development environment.
 * What is a fixture object?
+
+**For discussion:**
+
+  * This is a realistic use case. Let's look at [a related ticket in our issue tracker](https://waffle.io/curationexperts/laevigata/cards/58e4329a3fb2ef00880e5997).
+  * What makes a good ticket?
+  * How do metadata decisions get made?
+  * How do you track them? See, *e.g.*, this [spreadsheet from the Metadata Interest Working Group](https://docs.google.com/spreadsheets/d/13Y8iEqT2daThb6qqeKSsmZFKbPeDHhWGxXzfJWUAFSQ/edit#gid=854977831)
 
 ### Pair exercise
 
