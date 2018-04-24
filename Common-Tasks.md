@@ -41,7 +41,7 @@
     1. Type `exit` when you're done to return to the command line
 
 * Fix Solr if you get an error like `ERROR: Core 'hydra-test' already exists!`
-    1. Clear the test solr instance using `rm -rf tmp/solr-development/server/solr/hydra-test`
+    1. Clear the test solr instance using `rm -rf tmp/solr-test/server/solr/hydra-test`
     1. Try `rails ci` again and things should work; if not, *ask for help*!
 
 * Wipe out everything and start over
