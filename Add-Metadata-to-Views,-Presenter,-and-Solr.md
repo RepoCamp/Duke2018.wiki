@@ -20,28 +20,26 @@ In part one of this tutorial, we added functionality for new fields when creatin
   ```ruby
   require 'rails_helper'
 
-  RSpec.feature 'Display an ETD' do
+  RSpec.feature 'Display an Work' do
     let(:title)      { ['Journey to Skull Island'] }
     let(:creator)    { ['Quest, Jane'] }
     let(:keyword)    { ['Pirates', 'Adventure'] }
     let(:visibility) { Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC }
 
-    let :etd do
-      Etd.create(title:      title,
-                 creator:    creator,
-                 keyword:    keyword,
-                 visibility: visibility)
+    let :work do
+      Work.create(title:      title,
+                  creator:    creator,
+                  keyword:    keyword,
+                  visibility: visibility)
     end
 
-    context 'Show ETDs' do
-      scenario "Show a public ETD" do
-        visit("/concern/etds/#{etd.id}")
+    scenario "Show a public Work" do
+      visit("/concern/etds/#{work.id}")
 
-        expect(page).to have_content etd.title.first
-        expect(page).to have_content etd.creator.first
-        expect(page).to have_content etd.keyword.first
-        expect(page).to have_content etd.keyword.last
-      end
+      expect(page).to have_content work.title.first
+      expect(page).to have_content work.creator.first
+      expect(page).to have_content work.keyword.first
+      expect(page).to have_content work.keyword.last
     end
   end
   ```
