@@ -116,9 +116,6 @@ As always, we want to write our test first.
   ```ruby
     delegate :year, to: :solr_document
   ```
-  5. Run your test suite again, and notice that our work_presenter_spec now passes. (Your show feature spec will still fail, because `year` is not yet appearing on our show view.)
-
-**For discussion:** What does it mean to say that the method has been delegated to solr_document?
 
 #### Use our custom presenter
 
@@ -127,7 +124,16 @@ In order to use our custom presenter, our Work class has to know about it. Norma
     self.show_presenter = Hyrax::WorkPresenter
   ```
 
-### OH NO! This doesn't pass our feature spec!
+### **OH NO!** Run your test suite again, 
+
+```
+     Failure/Error: delegate :year, to: :solr_document
+     
+     NoMethodError:
+       undefined method `year' for #<SolrDocument:0x000000000c855028>
+```
+
+### Discussion
 
 ----
 
