@@ -86,7 +86,30 @@ end
 As always, we want to write our test first.
 
   1. Hyrax generated `app/presenters/hyrax/work_presenter.rb` and `spec/presenters/hyrax/work_presenter_spec.rb` for you when you created your Work work type. Open these files and take a look.
-  2. Edit `spec/presenters/hyrax/work_presenter_spec.rb`. It is only a stubbed spec right now. Replace it with [the `work_presenter_spec.rb` file on github](https://github.com/RepoCamp/oxford2017/blob/181b6fbac25c76259de45316e8694df38402808d/spec/presenters/hyrax/work_presenter_spec.rb). Note, our `year` field has already been added to this file.
+  2. Edit `spec/presenters/hyrax/work_presenter_spec.rb`. It is only a stubbed spec right now.
+  ```ruby
+  require 'rails_helper'
+
+  RSpec.describe Hyrax::WorkPresenter do
+    subject(:presenter) { described_class.new(SolrDocument.new(work.to_solr), nil) }
+
+    let(:title)      { ['Journey to Skull Island'] }
+    let(:creator)    { ['Quest, Jane'] }
+    let(:keyword)    { ['Pirates', 'Adventure'] }
+    let(:visibility) { Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC }
+    let(:user)       { 'test@example.com' } 
+
+    let :work do
+      Work.create(title:      title,
+                  creator:    creator,
+                  keyword:    keyword,
+                  visibility: visibility,
+                  depositor:  user)
+    end
+
+    it { is_expected.to have_attributes(title: title, year: year) }
+  end
+  ```
   3. Run your test suite (`rails ci`). It will fail with the message
   `Failure/Error: it { is_expected.to delegate_method(:year).to(:solr_document) }`
   4. Add this line to your work_presenter.rb file:
