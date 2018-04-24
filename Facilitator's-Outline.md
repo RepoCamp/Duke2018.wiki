@@ -119,6 +119,8 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
   * Customize which fields are searched
   * Customize notification messages
   * Configure two-step mediated deposit
+  * Configure Hydra Role management to support admins
+  * Use config/role_map.yml to set up an administrator
 
 
 Wed PM - group dinner
