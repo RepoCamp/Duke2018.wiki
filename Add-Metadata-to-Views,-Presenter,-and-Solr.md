@@ -10,6 +10,23 @@
     * [Add a field to the view partial](#add-the-field-to-the-view-partial)
   * [Pair exercise](#pair-exercise)
 
+## Setup
+
+### (OPTIONAL) Save your current changes
+
+If you have changes in your current branch -- you can check on this via `git status` -- you'll want to save those before starting this lesson (which uses a separate branch):
+
+ * `git checkout -b wip_lesson_6_start`
+ * `git add .`
+ * `git commit -m 'checkpoint before beginning second metadata lesson'`
+
+### Check out working branch
+
+`git checkout lesson_6_start`
+
+> NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
+`git checkout lesson_6_start`
+
 ## Add the field to the show view
 
 In part one of this tutorial, we added functionality for new fields when creating a new Work. For part two, we're going focus on displaying a Work.
