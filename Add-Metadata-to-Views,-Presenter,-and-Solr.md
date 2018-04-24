@@ -135,6 +135,10 @@ In order to use our custom presenter, our Work class has to know about it. Norma
 
 ### Discussion
 
+  * Where does the presenter get its data?
+  * What does it mean that we "delegate" to `solr_document`?
+  * What advantages are there to our "presenter" pattern vs. using `Work` throughout?
+
 ----
 
 ### Add a field to view partial and solr
