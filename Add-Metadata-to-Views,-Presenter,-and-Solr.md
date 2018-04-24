@@ -11,11 +11,41 @@
   * [Pair exercise](#pair-exercise)
 
 ## Add the field to the show view
-### Add a show feature
 
 In part one of this tutorial, we added functionality for new fields when creating a new Work. For part two, we're going focus on displaying a Work.
 
-  1. Copy [this `show_work_spec.rb` file](https://github.com/RepoCamp/oxford2017/blob/e312befdc4d532f3e9cc152eef325801b63114b7/spec/features/show_work_spec.rb) to `spec/features`
+### Add a Show feature test
+
+  1. Create a new file at `spec/features/show_work_spec.rb`.
+  ```ruby
+require 'rails_helper'
+
+RSpec.feature 'Display an ETD' do
+  let(:title)      { ['Journey to Skull Island'] }
+  let(:creator)    { ['Quest, Jane'] }
+  let(:keyword)    { ['Pirates', 'Adventure'] }
+  let(:visibility) { Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC }
+
+  let :etd do
+    Etd.create(title:      title,
+               creator:    creator,
+               keyword:    keyword,
+               visibility: visibility)
+  end
+
+  context 'Show ETDs' do
+    scenario "Show a public ETD" do
+      visit("/concern/etds/#{etd.id}")
+
+      expect(page).to have_content etd.title.first
+      expect(page).to have_content etd.creator.first
+      expect(page).to have_content etd.keyword.first
+      expect(page).to have_content etd.keyword.last
+    end
+  end
+end
+
+  ```
   2. Run your test suite (`rails ci` or `rspec spec`). Everything should pass.
 
 ### Add the new metadata field to your show feature
