@@ -80,12 +80,12 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
     * Lesson 6. pt 1
 * 11:30 -- 1:00
     * Lunch
-* 1:00 -- 2:15
+* 1:00 -- 2:30
     * Tour
-* 2:15 -- 2:20
+* 2:30 -- 2:35
     * Housekeeping
-       * Headcount for group outing Wednesday evening
-* 2:20 -- ???
+       * Head count for group outing Wednesday evening
+* 2:35 -- ???
     * Lesson 6, pt 2.
 * Break
 * ??? -- 4:00
