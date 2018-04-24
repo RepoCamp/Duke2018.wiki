@@ -13,7 +13,7 @@
 ## Add the field to the show view
 ### Add a show feature
 
-In part one of this tutorial, we started by writing a feature spec for making a new Work. For part two, we're going to start by writing a feature spec for displaying a Work.
+In part one of this tutorial, we added functionality for new fields when creating a new Work. For part two, we're going focus on displaying a Work.
 
   1. Copy [this `show_work_spec.rb` file](https://github.com/RepoCamp/oxford2017/blob/e312befdc4d532f3e9cc152eef325801b63114b7/spec/features/show_work_spec.rb) to `spec/features`
   2. Run your test suite (`rails ci` or `rspec spec`). Everything should pass.
