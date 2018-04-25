@@ -114,7 +114,8 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
     * Thurs Noon - working lunch - demo prep
     * Thurs PM - demos (10 minutes each) + Q & A
 * 10:00-ish
-  * Break into teams & develop backlogs, plan sprints
+  * Break into teams 
+  * Introductions & Sprint planning
   * Develop
 * 10:45-ish 15min Break
 * 11:00-ish Continue development
