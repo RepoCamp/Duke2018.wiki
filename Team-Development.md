@@ -4,8 +4,10 @@
 * Assign stories
 * Get your test suite running
 * Push your repo
+* Pick a team name
+* [OPTIONAL] Rename your repo
 * Make a branch
-* Write a test (optional)
+* [OPTIONAL] Write a test
 * Write some code
 * Make a PR, have someone review your code
 * Repeat
