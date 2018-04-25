@@ -10,6 +10,7 @@ LESSONS
 1. [Add Field to Views & Index](Add-Metadata-to-Views,-Presenter,-and-Solr)
 1. [Search and Browse new Field](Add-Metadata-to-search-results-and-facets)
 1. [Collaborative Development](Collaborative-Development)
+1. [Team Development](Team-Development)
 
 REFERENCE
 ----
