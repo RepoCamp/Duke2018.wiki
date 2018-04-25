@@ -103,6 +103,7 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
   * Housekeeping
     * Wednesday evening plans (5 minutes)
     * Thursday Lunch orders (3 minutes)
+    * Too Fast / Too Slow / Just Right (3 minutes)
   * Insights from Wednesday (30 minutes)
 * 9:40-ish
   * Introduction to [Collaborative Development](Collaborative-Development) (20 minutes)
