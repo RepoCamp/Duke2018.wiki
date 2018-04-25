@@ -24,7 +24,7 @@ The goal of Samvera Camp is to introduce new developers to the skills and tools 
   * [Add metadata field part 3](Add-Metadata-to-search-results-and-facets)
 
 ## Day Three Morning - *WEDNESDAY*
-  * Collaborative development using Github
+  * [Collaborative development](Collaborative-Development)
   * Development in Teams
 
 ## Day Three Afternoon
