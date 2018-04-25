@@ -6,6 +6,7 @@ The goal of Samvera Camp is to introduce new developers to the skills and tools 
   * Class will take place in the [OHSU Biomedical Information Communication Center (BICC) Library](https://goo.gl/maps/YqqfY64kFjS2) in room 429 (4th floor).
   * Camp will be held 9:00am - 4:30pm Monday through Thursday
   * Camp facilitators will hold office hours from 8:00am-9:00am Tuesday-Thursday before class
+  * We are committed to providing a welcoming, safe, and respectful environment for everyone, please review our [Code of Conduct](https://wiki.duraspace.org/display/samvera/Code+of+Conduct)
 
 ## Day One Morning - *MONDAY*
   * [Rails for Zombies](http://railsforzombies.org)
