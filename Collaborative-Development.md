@@ -12,7 +12,7 @@ Various teams employ slightly different practices, but a few themes run througho
 * **Release planning:** High-level goal setting for the most valuable features to be released next.  Releases can require multiple sprints.  
 * **Backlog grooming:** Sorting the possible work to be done in order of user value - how much benefit does this work provide. Sometimes balanced against the effort required. Led by Product Owner.
 * **Sprint planning:** Goal setting for the next increment of work; often 1 or two week sprints.
-* **[Daily Stand-up](Daily-Standup):**  Planning for the next 24 hours; coordination of work in support of the sprint goals.
+* **[Daily stand-up](Daily-Standup):**  Planning for the next 24 hours; coordination of work in support of the sprint goals.
 * **Sprint demo:** Showcasing the work done during the last iteration of work. 
 Typically led by the development team. All stakeholders and interested parties invited.
 * **Sprint review or retrospective:** Internal team review of successes, challenges, and lessons learned during the sprint. Helps the team capture and persist helpful practices.  Gives a safe environment to reflect on areas for improvement.
