@@ -19,7 +19,7 @@ Typically led by the development team. All stakeholders and interested parties i
 *Wash, rinse, repeat...*
 
 ## Collaborative Coding
-* Do development work in (short running) feature branches. Integrate early, [integrate often](https://github.com/oreillymedia/97-things-every-agile-developer-should-know/blob/master/CI_attitude.asciidoc).
+* Do development work in (short running) feature branches. Integrate early, [integrate often](https://www.martinfowler.com/articles/continuousIntegration.html).
 * Encourage peer review through pair programming and [egoless code reviews](https://github.com/oreillymedia/97-things-every-agile-developer-should-know/blob/master/Egoless_Code_Reviews.asciidoc) of [pull requests](https://help.github.com/articles/about-pull-requests/)
 * Use [good commit messages](https://chris.beams.io/posts/git-commit/)
 * Follow the [community guidelines](https://github.com/samvera/hyrax/blob/master/.github/CONTRIBUTING.md) for contributing.
