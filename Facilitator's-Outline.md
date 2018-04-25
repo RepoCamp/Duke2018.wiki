@@ -98,6 +98,37 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
     * Team dev tomorrow.
 
 ### WEDNESDAY
+* 8:00am Office Hours
+* 9:00am Class Starts
+  * Housekeeping
+    * Wednesday evening plans (5 minutes)
+    * Thursday Lunch orders (3 minutes)
+  * Insights from Wednesday (30 minutes)
+* 9:40-ish
+  * Introduction to [Collaborative Development](Collaborative-Development) (20 minutes)
+  * PR Demo https://github.com/samvera/hyrax/pull/2958
+  * Next three sprints (~2-3 hours each) (5 minutes)
+    * Weds AM Release/Sprint Planning - build a backlog, prioritize work, divide & conquer
+    * Webs PM Standup & keep developing + 5 minute teach outs
+    * Thurs AM Production Overview, Standup, wrap up development
+    * Thurs Noon - working lunch - demo prep
+    * Thurs PM - demos (10 minutes each) + Q & A
+* 10:00-ish
+  * Break into teams & develop backlogs, plan sprints
+  * Develop
+* 10:45-ish 15min Break
+* 11:00-ish Continue development
+* 12:20-ish Lunch
+* 1:30 Stand-up & Continue development
+* 3:00 15 min Break
+* 3:50 Teach-backs - Pull Requests, Contributing, Continous Integration, Code Reviews+Commit Messages
+  * Teams prep (20 minutes)
+  * Teams present (4x5 minutes each)
+* 4:30 Daily wrap-up (5 minutes)
+
+
+  
+
 * Team Development Backlog
   * Change the banner image or logo
   * Change the application name
@@ -121,6 +152,8 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
   * Configure two-step mediated deposit
   * Configure Hydra Role management to support admins
   * Use config/role_map.yml to set up an administrator
+  * Set up Travis-CI for your test suite
+  * Add an additional Resource Type
 
 
 Wed PM - group dinner
