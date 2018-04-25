@@ -9,6 +9,7 @@ LESSONS
 1. [New Metadata Field](Add-a-metadata-field,-with-feature-and-unit-tests)
 1. [Add Field to Views & Index](Add-Metadata-to-Views,-Presenter,-and-Solr)
 1. [Search and Browse new Field](Add-Metadata-to-search-results-and-facets)
+1. [Collaborative Development](Collaborative-Development)
 
 REFERENCE
 ----
