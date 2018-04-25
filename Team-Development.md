@@ -39,6 +39,9 @@
   * Use config/role_map.yml to set up an administrator
   * Add a Blurb Writer field - http://id.loc.gov/vocabulary/relators/blw.html
   * Set up Travis-CI for your test suite
+  * Add a Travis badge to the readme
   * Add an additional Resource Type on the deposit form
   * Require users to provide a `License` when depositing a new item
   * Add some sample content to the repo (no code required!)
+  * Update the README
+
