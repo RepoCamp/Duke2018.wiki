@@ -47,11 +47,13 @@
 * Blog post with videos
 * Avalon Media System: http://www.avalonmediasystem.org/
 
-## Editors and Integrated Development Environments
+## Editors and Integrated Development Environments, Tools
 * TextMate: https://macromates.com
 * Atom: https://atom.io
 * RubyMine: http://www.jetbrains.com/ruby/
 * Aptana RadRails: http://www.aptana.com/products/radrails
+* Pry: http://pryrepl.org
+* Capistrano: http://capistranorb.com
 
 ## Data Curation Experts
 * Website & contact info: http://curationexperts.com
