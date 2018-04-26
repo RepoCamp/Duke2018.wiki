@@ -159,3 +159,36 @@ The third and fourth days are run as 3 or 4 person team mini-sprints.  We'll bre
 
 
 Wed PM - group dinner
+
+
+### THURSDAY
+* 9:00am Class Starts
+  * Housekeeping
+    * How many books did you buy at Powell's
+    * Thursday order of operations (3 minutes)
+  * Insights from Wednesday (30 minutes)
+* 9:40-ish Samveras in the Wild
+* 10:00-ish Team development
+  * Group Standup
+  * Rotate Pairs
+  * RC1 upgrades
+  * Take a break around 10:45-11:00
+* Noon - Lunch & Demo Prep
+  * Demo
+    * What features have you delivered - live demo (practice your presentation & outline)
+    * What features are in-flight or do you plan on working on next 
+    * What insights did you have
+    * Make sure you can connect to the big monitor during lunch (who's machine are you going to use)
+* 1:15 Demo!
+* 2:15 Samvera in production
+* 2:45 Q&A
+* 4:15-ish Wrap-up 
+  * Survey 
+  * Get on e-mail list - Ask questions - use the guidance you'd like as a librarian
+  * Lurk on the tech call
+  * Thank you
+
+
+
+
+
