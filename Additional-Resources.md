@@ -32,6 +32,7 @@
 
 ## Books, etc.
 * Practices of an Agile Developer: https://pragprog.com/book/pad/practices-of-an-agile-developer
+* 99 Bottles of OOP: https://www.sandimetz.com/99bottles/
 * The Agile Samurai: https://pragprog.com/book/jtrap/the-agile-samurai
 * Semantic Web for the Working Ontologist: Effective Modeling in RDFS and OWL http://workingontologist.org/
 * RDF Primer: http://www.w3.org/TR/2014/NOTE-rdf11-primer-20140225/
