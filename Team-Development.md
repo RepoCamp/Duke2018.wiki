@@ -44,4 +44,4 @@
   * Require users to provide a `License` when depositing a new item
   * Add some sample content to the repo (no code required!)
   * Update the README
-
+  * Exclude file name matches from search results
