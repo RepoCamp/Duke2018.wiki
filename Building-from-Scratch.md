@@ -60,7 +60,7 @@ This guide walks you through the steps to set up a template-generated instance o
     then, in the new terminal session after you ssh
     ```shell
     cd /vagrant/hyrax-demo
-    rails hydra:server
+    bundle exec rails hydra:server
     ```
     >NOTE: alternatively you can start services individually and send them to the background:
     >```
@@ -73,15 +73,15 @@ This guide walks you through the steps to set up a template-generated instance o
     and type `exit` when you're done with the terminal window. You can now use your primary terminal window for the remaining exercises.
 1. Generate the default admin set:
     ```shell
-    rails hyrax:default_admin_set:create
+    bundle exec rails hyrax:default_admin_set:create
     ```
-1. Create a work type to be used in future tutorials. To generate a new work type, we follow [the instructions in the Hyrax README](https://github.com/samvera/hyrax#generate-a-work-type). In this case, our work type will be *Work*.
+1. Create a work type to be used in future tutorials. To generate a new work type, we follow [the instructions in the Hyrax README](https://github.com/samvera/hyrax#generate-a-work-type). In this case, our work type will be *Image*.
     ```shell
-    rails generate hyrax:work Work
+    bundle exec rails generate hyrax:work Image
     ```
     Restart Rails after generating a new work type, if Rails was running already.
-1. Open a browser window and go to [`http://localhost:3000`](http://localhost:3000). You should be able to create an account and log in. Once you have logged in, go to [`http://localhost:3000/concern/works/new`](http://localhost:3000/concern/works/new). You should be able to submit a new Work object.
+1. Open a browser window and go to [`http://localhost:3000`](http://localhost:3000). You should be able to create an account and log in. Once you have logged in, go to [`http://localhost:3000/concern/images/new`](http://localhost:3000/concern/images/new). You should be able to submit a new Work object.
 
 ## Sample Code
 
-To see the sample application at this stage, go to [https://github.com/RepoCamp/ohsu2018/tree/walkthrough](https://github.com/RepoCamp/ohsu2018/tree/walkthrough)
+To see the sample application at this stage, go to [https://github.com/RepoCamp/duke2018/tree/walkthrough](https://github.com/RepoCamp/duke2018/tree/walkthrough)
