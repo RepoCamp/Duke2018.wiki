@@ -13,7 +13,7 @@ This guide assumes you are starting with a template-generated instance of Hyrax.
 * If you're running in a VM, change to the `/vagrant` directory  
   `cd /vagrant`
 * Clone this repository and check out the lesson:  
-  `git clone -b walkthrough https://github.com/RepoCamp/ohsu2018.git && cd ohsu2018`
+  `git clone -b walkthrough https://github.com/RepoCamp/duke2018.git && cd duke2018`
 * Update dependencies:  
   `bundle install`
 * Run migrations:  
@@ -21,10 +21,10 @@ This guide assumes you are starting with a template-generated instance of Hyrax.
 * Start the development environment servers:  
   `rails hydra:server`
   >This launches development instances of Solr, Fedora, and your web application server. You'll leave the servers running in this terminal window for the rest of this lesson. You can check back here to see output from the Rails server.
-* Open a **new** terminal window -- yes, a **second** one! -- then login to the VM and change to the `ohsu2018` directory  
+* Open a **new** terminal window -- yes, a **second** one! -- then login to the VM and change to the `duke2018` directory  
   `# in a new terminal window`  
   `vagrant ssh`  
-  `cd /vagrant/ohsu2018`  
+  `cd /vagrant/duke2018`  
 * Create the default Admin Set (an administrative collection -- every work instance deposited must belong to one and only one Admin Set):  
   `rails hyrax:default_admin_set:create`
 
@@ -48,7 +48,7 @@ You rarely see this in the real world...
        just below the login button
     1. Enter your chosen e-mail and password
     1. From your [Dashboard](http://localhost:3000/dashboard?locale=en), click on the [`Works` link](http://localhost:3000/dashboard/my/works?locale=en) in the left-hand navigation bar
-    1. Click on the [`Add new work` button](http://localhost:3000/concern/works/new?locale=en) to add a new item to the repository
+    1. Click on the [`Add new work` button](http://localhost:3000/concern/images/new?locale=en) to add a new item to the repository
        *Notice the Requirements section in the* **SAVE WORK** *panel*
     1. Fill out the fields marked with blue `required` labels
        *Notice the Requirements section in the* **SAVE WORK** *panel*
@@ -62,7 +62,7 @@ You rarely see this in the real world...
 1. Now that you have something in your repository, let's take a look at it
     * **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the search icon
         *you should see your new item listed in the results along with a facet list to the left*
-    * **Code:** from the Rails console, check `Work.count`, then `Collection.count` again
+    * **Code:** from the Rails console, check `Image.count`, then `Collection.count` again
         *you now have 1 work and no collections*
     * **Fedora:** go to [http://localhost:8984/rest/dev](http://localhost:8984/rest/dev)
         *note the number of new children in this container - can you figure out what any of them are?*
@@ -72,9 +72,9 @@ You rarely see this in the real world...
 1. Find a work by its identifier
     *Do a search from the user interface and click on your work, you can read the `id` from the work's URL*
 
-    * **User Interface:** go to http://localhost:3000/concerns/works/IDENTIFIER
-    * **Code:** `w = Work.find(id)`
-    * **Fedora:** First find the work using the Rails console, the get a link to it using `w.uri`
+    * **User Interface:** go to http://localhost:3000/concern/images/IDENTIFIER
+    * **Code:** `i = Image.find(id)`
+    * **Fedora:** First find the work using the Rails console, the get a link to it using `i.uri`
     * **Solr:** go to [http://localhost:8983/solr/#/hydra-development/query](http://localhost:8983/solr/#/hydra-development/query) enter `id:your_work_id_here` in the `q` field and click the "Execute Query" button
 
 ## Exercises
