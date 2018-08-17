@@ -18,27 +18,28 @@ If you have changes in your current branch -- you can check on this via `git sta
 
 ### Check out working branch
 
-`git checkout lesson_5_start`
+`git checkout ci_setup`
 
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
-`git checkout lesson_5_start`
+`git checkout ci_setup`
 
 ## Lesson
 
 ### Analyze a feature spec for adding a Work
 
-1. Observe the following test scenario in `spec/features/create_work_spec.rb`:
+1. The Hyrax work generator creates a default feature test for each work type you create.  As part of the setup for this tutorial, we already [ran the generator to create an Image work type](https://github.com/RepoCamp/duke2018/wiki/Building-from-Scratch#steps) (see Step 10).  This feature test can be found in [`spec/features/create_image_spec.rb`](/RepoCamp/duke2018/blob/ci_setup/spec/features/create_image_spec.rb). We've copied the most relevant part below:  
+
     ```rails
-   scenario do
+    scenario do
       visit '/dashboard'
       click_link "Works"
       click_link "Add new work"
 
       # If you generate more than one work uncomment these lines
-      # choose "payload_concern", option: "Work"
+      # choose "payload_concern", option: "Image"
       # click_button "Create work"
 
-      expect(page).to have_content "Add New Work"
+      expect(page).to have_content "Add New Image"
       click_link "Files" # switch tab
       expect(page).to have_content "Add files"
       expect(page).to have_content "Add folder"
@@ -56,7 +57,7 @@ If you have changes in your current branch -- you can check on this via `git sta
       # select box. Click outside the box so the next line can't find
       # its element
       find('body').click
-      choose('work_visibility_open')
+      choose('image_visibility_open')
       expect(page).to have_content('Please note, making something visible to the world (i.e. marking this as Public) may be viewed as publishing which could impact your ability to')
       check('agreement')
 
@@ -65,7 +66,8 @@ If you have changes in your current branch -- you can check on this via `git sta
       expect(page).to have_content "Your files are being processed by Hyrax in the background."
     end
     ```
-1. This feature test interacts with the browser. Try to do these things in the browser. Will this test pass?
+
+1. This feature test interacts with the browser. Try to complete each step of the feature test manually in your browser. Do you think this test should pass?
 1. Run your test suite:
     ```bash
     rails ci
@@ -73,23 +75,23 @@ If you have changes in your current branch -- you can check on this via `git sta
     OR
     Run your feature test by itself:
     1. Start the test environment: `rake hydra:test_server`
-    1. Run just the test you want to focus on: `rspec spec/features/create_work_spec.rb`
+    1. Run just the test you want to focus on: `rspec spec/features/create_image_spec.rb`
 
 ### Add a metadata field
 
-A Work, in addition to title, creator, keyword, and the metadata fields that are common
-to all Hyrax objects, also has some special Work metadata. For our work,
-we need to know the year, extent (number of pages, or length of media), and referenced resources associated with this document. Because Fedora 4 stores
-content as linked data, we need to know not only the name of the field we want to add,
-but also the linked data predicate we should use. In this example, we're going to add:
+An Image, in addition to title, creator, keyword, and the metadata fields that are common
+to all Hyrax objects, also has some Image specific metadata we'd like to track. For our image,
+we want to save the year, size (original physical dimensions), and latitude and longitude if
+they are available. Because Fedora 4 stores content as linked data, we need both the name of the field we want to add, and the linked data predicate we want to use to store it. In this example, we're going to add:
 
-  * year: http://www.europeana.eu/schemas/edm/year
-  * references: http://purl.org/dc/terms/references
-  * extent: http://purl.org/dc/terms/extent
+  * year: http://www.europeana.eu/schemas/edm/year (RDF::Vocab::EDM.year)
+  * extent: http://purl.org/dc/terms/extent (RDF::Vocab::DC.extent)
+  * latitude:  http://www.w3.org/2003/12/exif/ns#gpsLatitude (RDF::Vocab::EXIF.gpsLatitude)
+  * longitude: http://www.w3.org/2003/12/exif/ns#gpsLongitude (RDF::Vocab::EXIF.gpsLongitude)
 
 #### Add a new metadata field to our feature spec
 
-  1. Add these lines to `spec/features/create_work_spec.rb`:
+  1. Add these lines to `spec/features/create_image_spec.rb` after the copyright selection:
   ```ruby
   click_link("Additional fields")
   fill_in "Year", with: "2005"
@@ -97,6 +99,8 @@ but also the linked data predicate we should use. In this example, we're going t
   2. Run your test suite again. It will fail with the error:
   ```sh
   $ rails ci # or rails spec
+
+  . . . 
 
   Failure/Error: fill_in 'Year', with: '2005'
 
@@ -111,46 +115,49 @@ a field to our Work object, we first need to add it to the Work model.
 
 So far we've only been writing **feature** specs, also sometimes called integration tests.
 These are a kind of automated test that exercises many parts of the application at once.
-For example, our `create_work_spec` feature is testing whether:
+For example, our `create_image_spec` feature is testing whether:
 
   1. we can create a user and log in
-  2. a logged in user can access the new Work url
+  2. a logged in user can access the new Image url
   3. the expected fields are present on that page
   4. a file can be attached
   5. a Work can be submitted without error given a set up metadata and a file
-  6. a new page will be displayed saying the Work has been submitted
+  6. a new page will be displayed saying the Image has been submitted
   7. that new page will contain the expected metadata
 
 In contrast, we are now going to write a **unit test**, which will only test one thing:
-Whether the Work model has a year field.
+Whether the Image model has a year field.
 
-  1. Open `spec/models/work_spec.rb`. Notice that this is a stub test that was auto-generated
-  when we created our Work work type. Replace lines 6 - 8 (the bits inside the `RSpec.describe` block) with this:
+  1. Open `spec/models/image_spec.rb`. Notice that this is a stub test that was auto-generated
+  when we created our Work work type. Replace lines 6 - 8 (the `it "has tests" do` bits inside the `RSpec.describe` block) with this:
   ```ruby
     describe "#year" do
-      context "with a new Work" do
+      context "with a new Image" do
         it "has no year value when it is first created" do
-          work = Work.new
-          expect(work.year).to be_empty
+          image = Image.new
+          expect(image.year).to be_empty
         end
       end
 
-      context "with a Work that has a year defined" do
+      context "with an Image that has a year defined" do
         it "can set and retrieve a year value" do
-          work = Work.new
-          work.year = ["2005"]
-          expect(work.year).to eq(["2005"])
+          image = Image.new
+          image.year = ["2005"]
+          expect(image.year).to eq(["2005"])
         end
       end
     end
   ```
+
   2. Run your test suite again. Now you have three failing tests! Our unit tests are
-  failing with an error something like `method_missing: undefined method 'year'`
+  failing with an error something like `NoMethodError: undefined method 'year'`  
+
   3. Edit `app/models/work.rb` and add this line at the bottom of the class block, but *before* the line that says `  include ::Hyrax::BasicMetadata`:
   ```ruby
   property :year, predicate: "http://www.europeana.eu/schemas/edm/year"
 
   ```
+
   4. Run your test suite again. Now your unit test should pass. However, your feature test is still failing.
 
 ### Pair exercise
@@ -206,5 +213,4 @@ Add your additional metadata field to the form. Be sure to include feature and u
   * What makes a good ticket?
   * How do metadata decisions get made?
   * How do you track them? See, *e.g.*, this [spreadsheet from the Metadata Interest Working Group](https://docs.google.com/spreadsheets/d/13Y8iEqT2daThb6qqeKSsmZFKbPeDHhWGxXzfJWUAFSQ/edit#gid=854977831)
-
 
