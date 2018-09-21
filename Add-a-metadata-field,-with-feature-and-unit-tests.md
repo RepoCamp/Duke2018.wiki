@@ -111,7 +111,7 @@ they are available. Because Fedora 4 stores content as linked data, we need both
 #### Add a new metadata field to our model
 
 Recall that Rails uses the MVC (model/view/controller) pattern. In order to add
-a field to our Work object, we first need to add it to the Work model.
+a field to our object, we first need to add it to the Image model.
 
 So far we've only been writing **feature** specs, also sometimes called integration tests.
 These are a kind of automated test that exercises many parts of the application at once.
@@ -121,7 +121,7 @@ For example, our `create_image_spec` feature is testing whether:
   2. a logged in user can access the new Image url
   3. the expected fields are present on that page
   4. a file can be attached
-  5. a Work can be submitted without error given a set up metadata and a file
+  5. an Image can be submitted without error given a set of metadata and a file
   6. a new page will be displayed saying the Image has been submitted
   7. that new page will contain the expected metadata
 
@@ -152,7 +152,7 @@ Whether the Image model has a year field.
   2. Run your test suite again. Now you have three failing tests! Our unit tests are
   failing with an error something like `NoMethodError: undefined method 'year'`  
 
-  3. Edit `app/models/work.rb` and add this line at the bottom of the class block, but *before* the line that says `  include ::Hyrax::BasicMetadata`:
+  3. Edit `app/models/image.rb` and add this line at the bottom of the class block, but *before* the line that says `  include ::Hyrax::BasicMetadata`:
   ```ruby
   property :year, predicate: "http://www.europeana.eu/schemas/edm/year"
 
@@ -180,10 +180,10 @@ At this point, our Work model has the field we want to add but that field isn't 
   1. As before, we will add our test first. Edit `spec/forms/hyrax/work_form_spec.rb` and replace the parts inside the `Rspec.describe` block with:
   ```ruby
     subject { form }
-    let(:work)    { Work.new }
+    let(:image)    { Image.new }
     let(:ability) { Ability.new(nil) }
     let(:request) { nil }
-    let(:form)    { described_class.new(work, ability, request) }
+    let(:form)    { described_class.new(image, ability, request) }
     it "has the expected terms" do
       expect(form.terms).to include(:title)
       expect(form.terms).to include(:year)
