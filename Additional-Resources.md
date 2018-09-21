@@ -31,6 +31,7 @@
 * Skilled Up: http://www.skilledup.com/learn-ruby-on-rails-guide/
 
 ## Books, etc.
+* Scrum: A Breathtakingly Brief and Agile Introduction: http://www.agilelearninglabs.com/resources/scrum-introduction/
 * Practices of an Agile Developer: https://pragprog.com/book/pad/practices-of-an-agile-developer
 * 99 Bottles of OOP: https://www.sandimetz.com/99bottles/
 * The Agile Samurai: https://pragprog.com/book/jtrap/the-agile-samurai
