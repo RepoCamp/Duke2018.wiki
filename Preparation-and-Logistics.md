@@ -29,5 +29,7 @@ Please bring the following items with you to the classroom
 ## Local Info
 Check out these links we found!  
 [Nasher Museum of Art at Duke University](https://nasher.duke.edu)
+
 [Sarah P. Duke Gardens](http://gardens.duke.edu/)
+
 And...drumroll... [Duke Lemur Center](https://lemur.duke.edu/visit/tours/)
