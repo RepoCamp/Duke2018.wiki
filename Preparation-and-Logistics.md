@@ -27,7 +27,8 @@ Please bring the following items with you to the classroom
 **NOTE:** We’ll also have plenty of time in class to help get you setup.  If you run into any problems, we’ll be there to help .  
 
 ## Local Info
-Check out these links we found!  
+Check out these links we found! 
+ 
 [Nasher Museum of Art at Duke University](https://nasher.duke.edu)
 
 [Sarah P. Duke Gardens](http://gardens.duke.edu/)
