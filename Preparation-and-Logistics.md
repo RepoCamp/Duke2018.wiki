@@ -1,7 +1,7 @@
 ## Location
 * ROOM: [Room 217 in the Perkins Library](http://maps.duke.edu/map/?id=21&mrkIid=15303#!m/15303).
 * CAMPUS MAP: [Google Map](https://goo.gl/maps/U6UdwNqBozr) and [Campus Map](http://maps.duke.edu/map/?id=21)  
-* DINING OPTIONS: [Dining options](https://studentaffairs.duke.edu/dining/locations/west-campus)
+* DINING OPTIONS: [Duke Dining](https://studentaffairs.duke.edu/dining/locations/west-campus)
 * WIFI SSID: Will be provided in-class 
 
 ## Schedule
