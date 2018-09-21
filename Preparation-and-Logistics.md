@@ -1,7 +1,7 @@
 ## Location
 * ROOM: [Room 217 in the Perkins Library](http://maps.duke.edu/map/?id=21&mrkIid=15303#!m/15303).
-* CAMPUS MAP: [basic](https://www.ohsu.edu/xd/about/visiting/upload/HCM_3072719_OHSU_ext_map_BW_8-5x11_2017_.pdf) and [interactive](http://www.ohsu.edu/map/?id=439&mrkIid=32185)  
-* DINING OPTIONS: [Upper Campus](http://www.ohsu.edu/xd/about/services/food-and-nutrition/where-to-eat/upload/wayfinding-22-14-1map-noCatering.pdf)
+* CAMPUS MAP: [Google Map](https://goo.gl/maps/U6UdwNqBozr) and [Campus Map](http://maps.duke.edu/map/?id=21)  
+* DINING OPTIONS: [Dining options](https://studentaffairs.duke.edu/dining/locations/west-campus)
 * WIFI SSID: Will be provided in-class 
 
 ## Schedule
