@@ -33,4 +33,4 @@ Check out these links we found!
 
 [Sarah P. Duke Gardens](http://gardens.duke.edu/)
 
-And...drumroll... [Duke Lemur Center](https://lemur.duke.edu/visit/tours/)
+[Duke Lemur Center](https://lemur.duke.edu/visit/tours/)
