@@ -34,7 +34,7 @@ This guide assumes you are starting with a template-generated instance of Hyrax.
 You rarely see this in the real world...
     * **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the blue search button labeled `Go`
         *you should see a message like "No results found for your search"*
-    * **Code:** in a new terminal window, `rails console`, then enter `Work.count`, then `Collection.count`
+    * **Code:** in a new terminal window, `rails console`, then enter `Image.count`, then `Collection.count`
         *both should return 0*
     * **Fedora:** go to [http://localhost:8984/rest/dev](http://localhost:8984/rest/dev)
         *check the number of children - what does it look like they are?*
