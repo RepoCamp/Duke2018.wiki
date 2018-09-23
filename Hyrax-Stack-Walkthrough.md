@@ -10,7 +10,8 @@ This guide assumes you are starting with a template-generated instance of Hyrax.
 
 ## Lesson Setup
 
-* If you're running in a VM, change to the `/vagrant` directory  
+* If you're running in a VM, connect to the virtual machine then change to the `/vagrant` directory   
+  `vagrant ssh`     
   `cd /vagrant`
 * Clone this repository and check out the lesson:  
   `git clone -b walkthrough https://github.com/RepoCamp/duke2018.git && cd duke2018`
