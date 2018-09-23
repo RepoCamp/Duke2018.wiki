@@ -93,7 +93,7 @@ The Samvera community tends to use [RSpec](http://rspec.info/) for testing rails
 1. In your main terminal session, run your test suite  
 `rails spec`
 1. You can run a single test like this  
-`rails spec SPEC=./spec/models/work_spec.rb:6`
+`rails spec SPEC=./spec/models/image_spec.rb:6`
 
 ## For discussion
 
