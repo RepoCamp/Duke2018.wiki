@@ -101,5 +101,6 @@ The Samvera community tends to use [RSpec](http://rspec.info/) for testing rails
 * What is a rake task? What kinds of jobs make good tasks?
 * Let's read through the `ci.rake` file together. What is it doing?
 * CI stands for "continuous integration". What does that mean? How might we run this automatically? (e.g., travis-ci)
+* What are the advantages of having the CI task launch Solr and Fedora test instances vs. leaving them running?
 * What does "pending" mean in the context of our test suite?
 * What does that `Randomized with seed` line mean? What are we randomizing and why?
