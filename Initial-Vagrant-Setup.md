@@ -18,7 +18,7 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
 * Install Vagrant & VirtualBox if you haven’t already
   *(use the installers on the thumbdrive to save WIFI bandwidth)*
 * Copy the **/tutorial** folder from the thumbdrive to your laptop
-* Open a terminal window and change to the **tutorial/vagrant** directory
+* Open a terminal window and change to the **tutorial** directory
 * Start the VM by typing  
 `vagrant up`
 
@@ -36,7 +36,7 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
 ## Connect to the VM
 * Verify that you have the correct version of the VM running  
 `vagrant box list`
-  >This should show **camper (virtualbox, 6.1)**.  If you don't see this version listed, try
+  >This should show **camper (virtualbox, 7.0)**.  If you don't see this version listed, try
   >`vagrant destroy && vagrant box remove camper --all`,
   >then run `vagrant up` again.
 * Connect to the VM by typing  
@@ -46,9 +46,9 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
 
 ## Check the installed versions
 * From the **vagrant@camper:~$** prompt in your VM, check the installed versions by typing each of the following commands:
-  * Ruby: `ruby --version` --> 2.4.2p198
+  * Ruby: `ruby --version` --> 2.5.1p57
   * Rails: `rails --version` --> 5.1.6
-  * RVM: `rvm --version` --> 1.29.3
+  * RVM: `rvm --version` --> 1.29.4
 
 >If you don't see these versions, go back and check you completed each step above. If you're in class, don't hesitate to ask for help.
 
