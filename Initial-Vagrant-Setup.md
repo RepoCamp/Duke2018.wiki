@@ -62,7 +62,7 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
 
 ## *[OPTIONAL]* Allocate more memory to your Virtual machine
 The current `Vagrantfile` allocates 2.0Gb RAM to your VM.  If you system has more available RAM, you may want to increase this allocation
-* If you're at a prompt like >**vagrant@camper:~$**, exit to your host system  
+* If you're at a prompt like **vagrant@camper:~$**, exit to your host system  
 `exit`
 * Stop your VM by running  
 `vagrant halt`
