@@ -18,6 +18,7 @@ This guide walks you through the steps to set a VM with all the necessary [Hyrax
 * Install Vagrant & VirtualBox if you haven’t already
   *(use the installers on the thumbdrive to save WIFI bandwidth)*
 * Copy the **/tutorial** folder from the thumbdrive to your laptop
+* Once the copy process is complete, eject the thumbdrive and keep it to use at home 
 * Open a terminal window and change to the **tutorial** directory
 * Start the VM by typing  
 `vagrant up`
