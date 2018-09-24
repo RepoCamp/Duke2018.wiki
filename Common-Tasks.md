@@ -15,25 +15,25 @@
        `vagrant ssh`
     1. For the tutorials here, you'll always want to run from the same directory.
        Change your working directory:   
-       `cd /vagrant/ohsu2018`
+       `cd /vagrant/duke2018`
 
 * Start Solr, Fedora, and web servers **hydra:server**
     1. Open a separate terminal and connect to a new ssh session where 
     you can leave the servers running (see the steps above)
-    1. Type `cd /vagrant/ohsu2018` to change directory to the root of your Rails application
+    1. Type `cd /vagrant/duke2018` to change directory to the root of your Rails application
     1. Type `rails hydra:server` to start Solr, Fedora, and the Web server
 
 * Start Solr, Fedora servers for you test environment *hydra:test_server*
     1. Open a separate terminal and connect to a new ssh session where 
     you can leave the servers running (see the steps above)
-    1. Type `cd /vagrant/ohsu2018` to change directory to the root of your Rails application
+    1. Type `cd /vagrant/duke2018` to change directory to the root of your Rails application
     1. Type `rails hydra:test_server` to start Solr, Fedora, and the Web server
        >*ALTERNATE* Instead of leaving your test servers running using the command in 3.
        You can start your servers each time using `rails ci` and Solr and Fedora will start
        before running the tests and then shut down automatically after the test suite has run
 
 * Editing files
-    1. This tutorial assumes that you run the examples within your virtual machine from the `/vagrant/ohsu2018` directory
+    1. This tutorial assumes that you run the examples within your virtual machine from the `/vagrant/duke2018` directory
     1. The entire `/vagrant` directory in your virtual machine (guest) is shared to your laptop (host),
        so you can use your favorite [editor or IDE](Additional-Resources#editors-and-integrated-development-environments)
        to edit files easily at `path-you-copied-to-on-your-host-system/vagrant/ohsu2018`
@@ -41,7 +41,7 @@
 
 * Start a Rails console
     1. Make sure you're connected to the VM
-    1. Type `cd /vagrant/ohsu2018` to change directory to the root of your Rails application
+    1. Type `cd /vagrant/duke2018` to change directory to the root of your Rails application
     1. Type `rails console` to enter the console (or `rails c` for shorthand)
     1. Type `exit` when you're done to return to the command line
 
