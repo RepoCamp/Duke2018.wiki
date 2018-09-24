@@ -5,7 +5,7 @@ The goal of Samvera Camp is to introduce new developers to the skills and tools 
   * ROOM: Room 217 in the Perkins Library.
   * CAMPUS MAP: Google Map and Campus Map
   * DINING OPTIONS: Duke Dining
-  * WIFI SSID: Will be provided in-class
+  * WIFI SSID: DukeVistor or eduroam
   * Camp will be held 9:00am - 4:30pm Monday through Thursday
   * Camp facilitators will hold office hours from 8:00am-9:00am Tuesday-Thursday before class~
   * We are committed to providing a welcoming, safe, and respectful environment for everyone, please review our [Code of Conduct](https://wiki.duraspace.org/display/samvera/Code+of+Conduct)
