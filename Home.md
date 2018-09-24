@@ -2,10 +2,10 @@
 The goal of Samvera Camp is to introduce new developers to the skills and tools they will need to successfully build Samvera-based digital repository solutions.  There’s a lot of ground to cover and you won’t walk away at the end of the week a complete expert, but we hope we’ll have provided you enough of a scaffolding to jump-start your own work and keep learning like the rest of us.  We hope that the topics covered at Samvera Camp provide enough breadcrumbs that you’ll have a good idea where to start looking once you get home and start digging into problems on your own!
 
 ## ADMINISTRIVIA
-  * ROOM: Room 217 in the Perkins Library.
-  * CAMPUS MAP: Google Map and Campus Map
-  * DINING OPTIONS: Duke Dining
-  * WIFI SSID: DukeVistor or eduroam
+  * ROOM: Room 217 in the [Perkins Library](http://maps.duke.edu/map/?id=21&mrkIid=15303#!m/15303).
+  * CAMPUS MAP: [Google Map](https://goo.gl/maps/U6UdwNqBozr) and [Campus Map](http://maps.duke.edu/map/?id=21)  
+  * DINING OPTIONS: [Duke Dining](https://studentaffairs.duke.edu/dining/locations/west-campus)
+  * WIFI SSID: DukeVisitor | Eudroam
   * Camp will be held 9:00am - 4:30pm Monday through Thursday
   * Camp facilitators will hold office hours from 8:00am-9:00am Tuesday-Thursday before class~
   * We are committed to providing a welcoming, safe, and respectful environment for everyone, please review our [Code of Conduct](https://wiki.duraspace.org/display/samvera/Code+of+Conduct)
