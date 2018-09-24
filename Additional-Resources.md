@@ -16,6 +16,7 @@
 * Legal https://wiki.duraspace.org/display/samvera/Samvera+Licensed+Contributors
 * Practical: https://github.com/samvera/hyrax/blob/master/.github/CONTRIBUTING.md
 * GitHub workflow: https://guides.github.com/introduction/flow/ (+ the other github guides)
+* [How to Write a Git Commit Message](https://chris.beams.io/posts/git-commit/)
 
 ## Release notes and wiki for individual gems (varies)
 * Wikis: eg. https://github.com/savmera/hyrax/wiki
