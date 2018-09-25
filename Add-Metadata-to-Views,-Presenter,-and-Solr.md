@@ -73,7 +73,7 @@ In part one of this tutorial, we added functionality for new fields when creatin
          `let(:year) { ['2010'] }`
       1. In the Image.create block: `year: year`
       1. In the expectations: `expect(page).to have_content image.year.first`
-  2. Run your test again (`rspec spec/feature/show_image_spec.rb`). It should fail with the
+  2. Run your test again (`rspec spec/features/show_image_spec.rb`). It should fail with the
   message `Failure/Error: expect(page).to have_content image.year.first`.
 
 This tells us that our test setup ran successfully (an Image was created with a year
