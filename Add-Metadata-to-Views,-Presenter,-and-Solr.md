@@ -22,7 +22,7 @@ If you have changes in your current branch -- you can check on this via `git sta
 
 ### Check out working branch
 
-`git checkout lesson_6_start`
+`git checkout lesson_6_start.2`
 
 > NOTE: If you make experimental changes and want to get back to the minimal code state necessary to run this lesson, you can check the starting code out again using:  
 `git checkout lesson_6_start`
