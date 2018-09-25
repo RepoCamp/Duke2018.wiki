@@ -149,7 +149,7 @@ Whether the Image model has a year field.
     end
   ```
 
-  2. Run your test suite again. Now you have three failing tests! Our unit tests are
+  2. Run your Image spec again (`rspec spec/models/image_spec.rb`) . Now you have three failing tests! Our unit tests are
   failing with an error something like `NoMethodError: undefined method 'year'`  
 
   3. Edit `app/models/image.rb` and add this line at the bottom of the class block, but *before* the line that says `  include ::Hyrax::BasicMetadata`:
@@ -158,7 +158,7 @@ Whether the Image model has a year field.
 
   ```
 
-  4. Run your test suite again. Now your unit test should pass. However, your feature test is still failing.
+  4. Run your Image spec again. Now your unit test should pass. However, your feature test is still failing.
 
 #### Add a new metadata field to our form
 
@@ -184,7 +184,7 @@ At this point, our Image model has the field we want to add but that field isn't
   ```ruby
   self.terms += [:year]
   ```
-  4. Run your test suite again (`rails ci`) and all your tests, including your feature test, should now pass.
+  4. Run your test suite again (`rake spec`) and all your tests, including your feature test, should now pass.
 
 ### Pair exercise (time allowing)
 
@@ -200,5 +200,4 @@ Add an additional metadata field to the form. Be sure to include feature and uni
   * What makes a good ticket?
   * How do metadata decisions get made?
   * How do you track them? See, *e.g.*, this [spreadsheet from the Metadata Interest Working Group](https://docs.google.com/spreadsheets/d/13Y8iEqT2daThb6qqeKSsmZFKbPeDHhWGxXzfJWUAFSQ/edit#gid=854977831)
-
 
