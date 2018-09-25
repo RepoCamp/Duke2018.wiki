@@ -22,7 +22,7 @@
   * Add date slider
   * Add LDAP authentication (big - follow a recipe)
   * Add a badge presenter for items deposited in the last 2 hours (i.e. show a badge that says 
-  * Add a controlled vocab for 
+  * Add a controlled vocab for __________
   * Add cloud upload ( [browse everything](https://github.com/samvera/browse-everything#what-is-browseeverything) )
   * Set up an PDF work type ( [recipe](https://github.com/samvera/hyrax#generate-a-work-type) )
   * Configure a pan & zoom viewer
