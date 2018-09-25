@@ -164,7 +164,7 @@ Whether the Image model has a year field.
 
 We added one metadata field here: year. As a pair, start from `Setup` and get your unit tests passing for this field.
 
-Then: choose either extent or references and add a second metadata field. Or, define your own metadata field (pick something where the value can be a simple string).
+Then: choose either extent or latitude (+longitude) and add the additional metadata field(s). Or, define your own metadata field (pick something where the value can be a simple string).
 
 **For discussion:**
 
