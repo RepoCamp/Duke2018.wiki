@@ -182,7 +182,7 @@ In order to use our custom presenter, our Image class has to know about it. Norm
 
 #### Add your field to the solr index
 
-  1. Edit `app/models/work.rb` and add instructions for how the `year` field should be indexed:
+  1. Edit `app/models/image.rb` and add instructions for how the `year` field should be indexed:
   ```ruby
     property :year, predicate: "http://www.europeana.eu/schemas/edm/year" do |index|
       index.as :stored_searchable
@@ -197,6 +197,7 @@ In order to use our custom presenter, our Image class has to know about it. Norm
       self[Solrizer.solr_name('year')]
     end
   ```
+Now `rspec spec/presenters/hyrax/image_presenter_spec.rb` should pass.
 
 #### Add the field to the view partial
 
@@ -205,7 +206,7 @@ In order to use our custom presenter, our Image class has to know about it. Norm
   ```
     <%= presenter.attribute_to_html(:year) %>
   ```
-  3. Run your test suite again (`rails ci`) and your feature test should now pass
+  3. Run your test suite again (`rspec`) and your feature test should now pass
 
 
 **Note:**
