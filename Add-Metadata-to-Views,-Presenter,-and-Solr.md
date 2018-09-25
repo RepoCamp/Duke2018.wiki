@@ -71,15 +71,15 @@ In part one of this tutorial, we added functionality for new fields when creatin
   to add it in three places:
       1. As a let statement, where you define the value:
          `let(:year) { ['2010'] }`
-      1. In the Work.new block: `year: year`
-      1. In the expectations: `expect(page).to have_content work.year.first`
-  2. Run your test suite again (`rspec spec`). It should fail with the
-  message `Failure/Error: expect(page).to have_content work.year.first`.
+      1. In the Image.new block: `year: year`
+      1. In the expectations: `expect(page).to have_content image.year.first`
+  2. Run your test again (`rspec spec/feature/show_image_spec.rb`). It should fail with the
+  message `Failure/Error: expect(page).to have_content image.year.first`.
 
-This tells us that our test setup ran successfully (a Work was created with a year
+This tells us that our test setup ran successfully (an Image was created with a year
 field) but the show page doesn't display that field yet.
 
-### Modify the presenter for our Work class
+### Modify the presenter for our Image class
 
 Recall that Rails uses an "MVC" or "model-view-controller" pattern. In addition to models, views, and controllers, we also have **presenters**, sometimes also referred to as a "Decorator" or "View-Model." The presenter is responsible for translating values from the model to a presentable form.
 
@@ -98,16 +98,16 @@ class BookPresenter
 end
 ```
 
-#### Customize our work-specific presenter
+#### Customize our image-specific presenter
 
 As always, we want to write our test first.
 
-  1. Hyrax generated `app/presenters/hyrax/work_presenter.rb` and `spec/presenters/hyrax/work_presenter_spec.rb` for you when you created your Work work type. Open these files and take a look.
-  2. Edit `spec/presenters/hyrax/work_presenter_spec.rb`. It is only a stubbed spec right now.
+  1. Hyrax generated `app/presenters/hyrax/image_presenter.rb` and `spec/presenters/hyrax/image_presenter_spec.rb` for you when you created your Image work type. Open these files and take a look.
+  2. Edit `spec/presenters/hyrax/image_presenter_spec.rb`. It is only a stubbed spec right now.
   ```ruby
   require 'rails_helper'
 
-  RSpec.describe Hyrax::WorkPresenter do
+  RSpec.describe Hyrax::ImagePresenter do
     subject(:presenter) { described_class.new(SolrDocument.new(work.to_solr), nil) }
 
     let(:title)      { ['Journey to Skull Island'] }
@@ -116,8 +116,8 @@ As always, we want to write our test first.
     let(:visibility) { Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC }
     let(:user)       { 'test@example.com' } 
 
-    let :work do
-      Work.new(title:      title,
+    let :image do
+      Image.new(title:      title,
                creator:    creator,
                keyword:    keyword,
                visibility: visibility,
@@ -127,18 +127,18 @@ As always, we want to write our test first.
     it { is_expected.to have_attributes(title: title, year: year) }
   end
   ```
-  3. Run your test suite (`rails ci`). It will fail with the message
+  3. Run your test (`rspec spec/presenters/hyrax/image_presenter_spec.rb`). It will fail with the message
   `Failure/Error: it { is_expected.to delegate_method(:year).to(:solr_document) }`
-  4. Add this line to your work_presenter.rb file:
+  4. Add this line to your image_presenter.rb file:
   ```ruby
     delegate :year, to: :solr_document
   ```
 
 #### Use our custom presenter
 
-In order to use our custom presenter, our Work class has to know about it. Normally, you would have to manually add the custom presenter to the relevant controller, in this case `app/controllers/hyrax/works_controller.rb`. However, Hyrax did this for you when you ran the work type generator. Open the `app/controllers/hyrax/works_controller.rb` file and note that it is configured to use Hyrax::WorkPresenter.
+In order to use our custom presenter, our Image class has to know about it. Normally, you would have to manually add the custom presenter to the relevant controller, in this case `app/controllers/hyrax/images_controller.rb`. However, Hyrax did this for you when you ran the work type generator. Open the `app/controllers/hyrax/images_controller.rb` file and note that it is configured to use Hyrax::ImagePresenter.
   ```ruby
-    self.show_presenter = Hyrax::WorkPresenter
+    self.show_presenter = Hyrax::ImagePresenter
   ```
 
 ### **OH NO!** Run your test suite again, 
