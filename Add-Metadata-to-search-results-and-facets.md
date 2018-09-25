@@ -42,7 +42,7 @@ You might be able to guess by now, the first thing we'll do is write a feature s
     let(:creator) { ['Quest, Jane'] }
     let(:keyword) { ['Pirates', 'Adventure'] }
     let(:visibility) { Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC }
-    let(:year) { ['1492'] }
+    let(:year) { ['1520'] }
     let(:image) do
       Image.new(title: title,
                creator: creator,
@@ -73,7 +73,7 @@ You might be able to guess by now, the first thing we'll do is write a feature s
   3. Edit `search_work_spec.rb` and add a line to check for your new metadata field,
   like this:
   ```ruby
-    expect(page).to have_content work.year.first
+    expect(page).to have_content image.year.first
   ```
   4. Run your test suite again. That test should now fail with the message `Failure/Error: expect(page).to have_content image.year.first`
 
@@ -96,19 +96,19 @@ This time, we're not just going to look for whether our `year` field shows up in
   1. Add these lines to the end of your search feature spec:
   ```ruby
   expect(page).to have_xpath("//h3", text: "Creator")
-  expect(page).to have_link(work.creator.first, class: "facet_select")
+  expect(page).to have_link(image.creator.first, class: "facet_select")
   ```
-  2. Run your test suite (`rails ci`). Everything should pass. These lines describe functionality that already exists on your search results page.
+  2. Run your feature test (`rspec spec/features/search_image_spec.rb`). Everything should pass. These lines describe functionality that already exists on your search results page.
   3. Now add a test for new behavior that doesn't exist yet:
   ```ruby
   expect(page).to have_xpath("//h3", text: "Year")
-  expect(page).to have_link(work.year.first, class: "facet_select")
+  expect(page).to have_link(image.year.first, class: "facet_select")
   ```
   4. Run your test suite again and your search feature will fail
 
 ### Index the metadata field as facetable
 
-  1. Edit `app/models/work.rb`. Change the way `year` is indexed to include `:facetable`:
+  1. Edit `app/models/image.rb`. Change the way `year` is indexed to include `:facetable`:
   ```ruby
     property :year, predicate: "http://www.europeana.eu/schemas/edm/year" do |index|
       index.as :stored_searchable, :facetable
