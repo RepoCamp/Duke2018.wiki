@@ -30,8 +30,7 @@ The goal of Samvera Camp is to introduce new developers to the skills and tools 
   * [Development in Teams](Team-Development)
 
 ## Day Three Afternoon
-  * Development in Teams
-  * Team Demos
+  * Development in Teams (continued)
 
 ## Day Four Morning - *THURSDAY*
   * Samvera in Production
