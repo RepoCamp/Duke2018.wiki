@@ -160,19 +160,6 @@ Whether the Image model has a year field.
 
   4. Run your test suite again. Now your unit test should pass. However, your feature test is still failing.
 
-### Pair exercise
-
-We added one metadata field here: year. As a pair, start from `Setup` and get your unit tests passing for this field.
-
-Then: choose either extent or latitude (+longitude) and add the additional metadata field(s). Or, define your own metadata field (pick something where the value can be a simple string).
-
-**For discussion:**
-
-* Compare this with entering the same information manually into our local development environment.
-* What is a fixture?
-* Why do we have feature tests and unit tests?
-* What is Capybara?
-
 #### Add a new metadata field to our form
 
 At this point, our Work model has the field we want to add but that field isn't being shown on our new Work form.
@@ -207,10 +194,14 @@ You can see [all the changes made during this exercise on the github repo](https
 Add your additional metadata field to the form. Be sure to include feature and unit tests.
 
 **For discussion:**
-
+ 
+  * Why do we have feature tests and unit tests?
   * How are the model test and the form test different? How are they the same?
+  * What is Capybara?
+  
   * This lesson represents a realistic use case. Let's look at [a related ticket in our issue tracker](https://waffle.io/curationexperts/laevigata/cards/58e4329a3fb2ef00880e5997).
   * What makes a good ticket?
   * How do metadata decisions get made?
   * How do you track them? See, *e.g.*, this [spreadsheet from the Metadata Interest Working Group](https://docs.google.com/spreadsheets/d/13Y8iEqT2daThb6qqeKSsmZFKbPeDHhWGxXzfJWUAFSQ/edit#gid=854977831)
+
 
