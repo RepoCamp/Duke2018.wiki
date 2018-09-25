@@ -33,18 +33,18 @@ One of the requirements of [our ticket](https://waffle.io/curationexperts/laevig
 
 You might be able to guess by now, the first thing we'll do is write a feature spec.
 
-  1. Create `spec/features/search_work_spec.rb` 
+  1. Create `spec/features/search_image_spec.rb` 
   ```ruby
   require 'rails_helper'
 
-  RSpec.feature 'Search for a work' do
+  RSpec.feature 'Search for an image' do
     let(:title) { ['Journey to Skull Island'] }
     let(:creator) { ['Quest, Jane'] }
     let(:keyword) { ['Pirates', 'Adventure'] }
     let(:visibility) { Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC }
     let(:year) { ['1492'] }
-    let(:work) do
-      Work.new(title: title,
+    let(:image) do
+      Image.new(title: title,
                creator: creator,
                keyword: keyword,
                visibility: visibility,
@@ -53,17 +53,17 @@ You might be able to guess by now, the first thing we'll do is write a feature s
 
     context 'general search' do
       before do
-        work.save
+        image.save
       end
-      scenario "Search for a work" do
+      scenario "Search for an image" do
         visit("/")
         fill_in "q", with: "Journey"
         click_button "Go"
         # Uncomment this to display the HTML capybara is seeing
         # puts page.body
-        expect(page).to have_content work.title.first
-        expect(page).to have_content work.creator.first
-        expect(page).to have_content work.keyword.first
+        expect(page).to have_content image.title.first
+        expect(page).to have_content image.creator.first
+        expect(page).to have_content image.keyword.first
       end
     end
   end
@@ -75,7 +75,7 @@ You might be able to guess by now, the first thing we'll do is write a feature s
   ```ruby
     expect(page).to have_content work.year.first
   ```
-  4. Run your test suite again. That test should now fail with the message `Failure/Error: expect(page).to have_content work.year.first`
+  4. Run your test suite again. That test should now fail with the message `Failure/Error: expect(page).to have_content image.year.first`
 
 #### Add our metadata field to Blacklight config
 
