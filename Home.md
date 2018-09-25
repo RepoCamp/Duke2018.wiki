@@ -11,14 +11,14 @@ The goal of Samvera Camp is to introduce new developers to the skills and tools 
   * We are committed to providing a welcoming, safe, and respectful environment for everyone, please review our [Code of Conduct](https://wiki.duraspace.org/display/samvera/Code+of+Conduct)
 
 ## Day One Morning - *MONDAY*
-  * [Rails for Zombies](http://railsforzombies.org)
   * [Initial Vagrant virtual machine setup](Initial-Vagrant-Setup)
+  * [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
 
 ## Day One Afternoon
-  * [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
-  * [Run Test Suite](Run-Test-Suite)
+  * [RailsBridge Intro To Rails](http://docs.railsbridge.org/intro-to-rails/)
 
 ## Day Two Morning - *TUESDAY*
+  * [Run Test Suite](Run-Test-Suite)
   * [Add a metadata field part 1](Add-a-metadata-field,-with-feature-and-unit-tests)
 
 ## Day Two Afternoon
