@@ -29,36 +29,36 @@ If you have changes in your current branch -- you can check on this via `git sta
 
 ## Add the field to the show view
 
-In part one of this tutorial, we added functionality for new fields when creating a new Work. For part two, we're going focus on displaying a Work.
+In part one of this tutorial, we added functionality for new fields when creating a new Image. For part two, we're going focus on displaying an Image.
 
 ### Add a Show feature test
 
-  1. Create a new file at `spec/features/show_work_spec.rb`.
+  1. Create a new file at `spec/features/show_image_spec.rb`.
   ```ruby
   require 'rails_helper'
 
-  RSpec.feature 'Display an Work' do
+  RSpec.feature 'Display an Image' do
     let(:title)      { ['Journey to Skull Island'] }
     let(:creator)    { ['Quest, Jane'] }
     let(:keyword)    { ['Pirates', 'Adventure'] }
     let(:visibility) { Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC }
     let(:user)       { 'test@example.com' } 
 
-    let :work do
-      Work.create(title:      title,
+    let :image do
+      Image.create(title:      title,
                   creator:    creator,
                   keyword:    keyword,
                   visibility: visibility,
                   depositor:  user)
     end
 
-    scenario "Show a public Work" do
-      visit("/concern/works/#{work.id}")
+    scenario "Show a public Image" do
+      visit("/concern/images/#{image.id}")
 
-      expect(page).to have_content work.title.first
-      expect(page).to have_content work.creator.first
-      expect(page).to have_content work.keyword.first
-      expect(page).to have_content work.keyword.last
+      expect(page).to have_content image.title.first
+      expect(page).to have_content image.creator.first
+      expect(page).to have_content image.keyword.first
+      expect(page).to have_content image.keyword.last
     end
   end
   ```
