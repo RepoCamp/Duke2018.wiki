@@ -129,7 +129,7 @@ In contrast, we are now going to write a **unit test**, which will only test one
 Whether the Image model has a year field.
 
   1. Open `spec/models/image_spec.rb`. Notice that this is a stub test that was auto-generated
-  when we created our Work work type. Replace lines 6 - 8 (the `it "has tests" do` bits inside the `RSpec.describe` block) with this:
+  when we created our Image work type. Replace lines 6 - 8 (the `it "has tests" do` bits inside the `RSpec.describe` block) with this:
   ```ruby
     describe "#year" do
       context "with a new Image" do
@@ -162,9 +162,9 @@ Whether the Image model has a year field.
 
 #### Add a new metadata field to our form
 
-At this point, our Work model has the field we want to add but that field isn't being shown on our new Work form.
+At this point, our Image model has the field we want to add but that field isn't being shown on our new Image form.
 
-  1. As before, we will add our test first. Edit `spec/forms/hyrax/work_form_spec.rb` and replace the parts inside the `Rspec.describe` block with:
+  1. As before, we will add our test first. Edit `spec/forms/hyrax/image_form_spec.rb` and replace the parts inside the `Rspec.describe` block with:
   ```ruby
     subject { form }
     let(:image)    { Image.new }
@@ -176,22 +176,19 @@ At this point, our Work model has the field we want to add but that field isn't 
       expect(form.terms).to include(:year)
     end
   ```
-  2. Run your test suite and notice that the work_form_spec is now failing:
+  2. Run your test suite and notice that the image_form_spec is now failing:
   ```
   Failure/Error: expect(form.terms).to include(:year)
   ```
-  3. Edit `app/forms/hyrax/work_form.rb` and add this line:
+  3. Edit `app/forms/hyrax/image_form.rb` and add this line:
   ```ruby
   self.terms += [:year]
   ```
   4. Run your test suite again (`rails ci`) and all your tests, including your feature test, should now pass.
 
-**Note:**
-You can see [all the changes made during this exercise on the github repo](https://github.com/RepoCamp/ohsu2018/commit/9cdb42a).
-
 ### Pair exercise (time allowing)
 
-Add your additional metadata field to the form. Be sure to include feature and unit tests.
+Add an additional metadata field to the form. Be sure to include feature and unit tests.
 
 **For discussion:**
  
