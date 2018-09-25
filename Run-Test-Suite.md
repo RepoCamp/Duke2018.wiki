@@ -37,7 +37,8 @@ The Samvera community tends to use [RSpec](http://rspec.info/) for testing rails
         require 'capybara/rspec'
         require 'capybara/rails'
         ```
-        1. At the end of the `RSpec.configure` block at L64 add: `config.include Capybara::RSpecMatchers, type: :input`  
+        1. At the end of the `RSpec.configure` block at L64 add:  
+        `config.include Capybara::RSpecMatchers, type: :input`  
 
     1. Setup database cleanup for Fedora/Solr and the relational database:
         1. Add `Database::Cleaner` and `ActiveFedora::Cleaner` at L11:
