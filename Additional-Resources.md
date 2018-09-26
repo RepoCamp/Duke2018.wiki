@@ -5,6 +5,7 @@
    https://samvera.slack.com ([sign up for an account](http://slack.samvera.org/))
 * Main community website: http://samvera.org
 * Main community wiki: https://wiki.duraspace.org/display/samvera/Samvera
+* [Samvera helpers](https://wiki.duraspace.org/display/samvera/Samvera+Community+Helpers): helpers@samvera.org
 
 ## Samver Developer Pages
 * Samvera Developer Knowledge Base: https://samvera.github.io
