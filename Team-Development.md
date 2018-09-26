@@ -46,3 +46,13 @@
   * Add some sample content to the repo (no code required!)
   * Update the README
   * Exclude file name matches from search results
+
+## What Makes a good ticket
+  * A short descriptive title that the whole team can understand:
+    * This? https://github.com/samvera/hyrax/issues/3292
+    * Or This? https://github.com/samvera/hyrax/issues/3287
+  * A clear description of the issue being addressed (bugs & tech debt) or the benefit the ticket provides
+  * The specific conditions under which the work is considered done:
+    * This? https://github.com/UCLALibrary/amalgamated-samvera/issues/45
+    * Or This? https://github.com/curationexperts/camper/issues/17
+ 
