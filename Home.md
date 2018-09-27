@@ -33,7 +33,7 @@ The goal of Samvera Camp is to introduce new developers to the skills and tools 
   * Development in Teams (continued)
 
 ## Day Four Morning - *THURSDAY*
-  * Samvera in Production
+  * [Samvera in Production](https://docs.google.com/presentation/d/1sxFzTQjlQJFClFW6NdV2pDmFSqHywnL82izM-lCz4CU/edit?usp=sharing)
   * Development in Teams
 
 ## Day Four Afternoon
